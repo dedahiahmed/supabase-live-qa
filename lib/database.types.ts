@@ -67,6 +67,40 @@ export type Database = {
           },
         ];
       };
+      poll_votes: {
+        Row: {
+          option_id: number;
+          poll_id: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          option_id: number;
+          poll_id: number;
+          user_id?: string;
+        };
+        Update: {
+          option_id?: number;
+          poll_id?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "poll_votes_option_id_poll_id_fkey";
+            columns: ["option_id", "poll_id"];
+            isOneToOne: false;
+            referencedRelation: "poll_options";
+            referencedColumns: ["id", "poll_id"];
+          },
+          {
+            foreignKeyName: "poll_votes_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       polls: {
         Row: {
           created_at: string;
@@ -100,8 +134,59 @@ export type Database = {
           },
         ];
       };
+      profiles: {
+        Row: {
+          created_at: string;
+          display_name: string | null;
+          id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          display_name?: string | null;
+          id: string;
+        };
+        Update: {
+          created_at?: string;
+          display_name?: string | null;
+          id?: string;
+        };
+        Relationships: [];
+      };
+      question_votes: {
+        Row: {
+          question_id: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          question_id: number;
+          user_id?: string;
+        };
+        Update: {
+          question_id?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "question_votes_question_id_fkey";
+            columns: ["question_id"];
+            isOneToOne: false;
+            referencedRelation: "questions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "question_votes_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       questions: {
         Row: {
+          author_id: string;
           body: string;
           created_at: string;
           id: number;
@@ -111,6 +196,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          author_id?: string;
           body: string;
           created_at?: string;
           id?: never;
@@ -119,6 +205,7 @@ export type Database = {
           votes_count?: number;
         };
         Update: {
+          author_id?: string;
           body?: string;
           created_at?: string;
           id?: never;
@@ -127,6 +214,13 @@ export type Database = {
           votes_count?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: "questions_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "questions_session_id_fkey";
             columns: ["session_id"];
@@ -141,6 +235,7 @@ export type Database = {
           code: string;
           created_at: string;
           id: string;
+          owner_id: string;
           title: string;
         };
         ComputedFields: never;
@@ -148,15 +243,25 @@ export type Database = {
           code: string;
           created_at?: string;
           id?: string;
+          owner_id?: string;
           title: string;
         };
         Update: {
           code?: string;
           created_at?: string;
           id?: string;
+          owner_id?: string;
           title?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "sessions_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: {

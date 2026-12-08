@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { JoinForm } from "@/components/join-form";
 
 export default function Home() {
@@ -14,6 +15,9 @@ export default function Home() {
         </p>
       </div>
       <JoinForm />
+      <Link href="/speaker" className="btn-ghost self-center">
+        Je suis le speaker →
+      </Link>
     </main>
   );
 }
