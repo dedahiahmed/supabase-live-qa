@@ -1,7 +1,6 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { QRCodeSVG } from "qrcode.react";
 import { useEffect } from "react";
 import { Loading, NotFound } from "@/components/session-status";
 import { createClient } from "@/lib/supabase/client";
@@ -9,7 +8,7 @@ import { useLatestPoll } from "@/lib/use-poll";
 import { useQuestions } from "@/lib/use-questions";
 import { useSession, type Session } from "@/lib/use-session";
 
-// Projector view: QR code to join, the most voted questions, the live poll.
+// Shared screen: how to join, the most voted questions, the live poll.
 export default function ScreenPage() {
   const { code } = useParams<{ code: string }>();
   const session = useSession(code);
@@ -24,7 +23,7 @@ function Screen({ session }: { session: Session }) {
   const top = questions.filter((q) => q.status === "open").slice(0, 5);
 
   // Only rendered in the browser (after the session loaded), so `window` exists.
-  const joinUrl = `${window.location.origin}/s/${session.code}`;
+  const host = window.location.host;
 
   return (
     <main className="grid h-dvh grid-cols-[1fr_auto] gap-8 overflow-hidden bg-zinc-950 p-8 text-white 2xl:gap-12 2xl:p-12">
@@ -35,7 +34,7 @@ function Screen({ session }: { session: Session }) {
         </header>
 
         {top.length === 0 && (
-          <p className="text-3xl text-zinc-400">Scannez le QR code et posez la première question !</p>
+          <p className="text-3xl text-zinc-400">Ouvrez le lien et posez la première question !</p>
         )}
 
         <ol className="space-y-4">
@@ -52,14 +51,13 @@ function Screen({ session }: { session: Session }) {
         </ol>
       </section>
 
-      <aside className="flex w-72 flex-col gap-6 2xl:w-[26rem]">
-        <div className="rounded-3xl bg-white p-5 text-center text-zinc-950 2xl:p-6">
-          <QRCodeSVG value={joinUrl} size={400} marginSize={0} className="mx-auto h-auto w-full max-w-[28vh] 2xl:max-w-[34vh]" />
-          <p className="mt-3 text-zinc-600 2xl:text-xl">
-            Scannez ou tapez le code{" "}
-            <span className="block font-mono text-3xl font-bold tracking-widest text-zinc-950 2xl:text-5xl">
-              {session.code}
-            </span>
+      <aside className="flex w-80 flex-col gap-6 2xl:w-[28rem]">
+        <div className="space-y-2 rounded-3xl bg-white p-6 text-zinc-950 2xl:p-8">
+          <p className="text-zinc-600 2xl:text-xl">Pour participer, ouvrez</p>
+          <p className="text-lg font-bold break-words 2xl:text-2xl">{host}</p>
+          <p className="pt-2 text-zinc-600 2xl:text-xl">et entrez le code</p>
+          <p className="font-mono text-5xl font-bold tracking-widest text-emerald-600 2xl:text-7xl">
+            {session.code}
           </p>
         </div>
         <LivePoll sessionId={session.id} />
