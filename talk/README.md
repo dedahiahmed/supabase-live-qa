@@ -7,6 +7,7 @@
 | [`slides.md`](slides.md) | Les slides (Marp), avec les notes du speaker sous chaque slide |
 | [`slides.pdf`](slides.pdf) | La version PDF : le plan B, à copier sur une clé USB et sur le téléphone |
 | [`slides.html`](slides.html) | Pour présenter : ouvrir dans Chrome, touche `p` = vue présentateur (notes + chrono) |
+| En ligne | <https://supabase-live-qa.vercel.app/slides> : la même version, depuis n’importe quel ordinateur (`p` = vue présentateur) |
 | [`demo-script.md`](demo-script.md) | Le live, étape par étape : quoi taper, quoi dire, quoi faire si ça casse |
 | [`diagrams/`](diagrams/) | Les schémas : backend classique, Supabase, RLS |
 
