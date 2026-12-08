@@ -404,7 +404,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/rest/v1/questions?id=eq.{{questionId}}",
+            "url": "{{baseUrl}}/rest/v1/questions?id=gt.0",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"votes_count\": 999\n}",
