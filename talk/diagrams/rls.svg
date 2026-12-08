@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a1a1aa"/>
+    </marker>
+  </defs>
+
+  <!-- Request -->
+  <rect x="20" y="40" width="340" height="250" rx="20" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+  <text x="44" y="88" fill="#a1a1aa" font-size="21">Aïcha envoie :</text>
+  <rect x="44" y="106" width="292" height="58" rx="10" fill="#27272a"/>
+  <text x="60" y="143" fill="#fafafa" font-size="19" font-family="ui-monospace, Menlo, Consolas, monospace">delete from questions</text>
+  <text x="44" y="210" fill="#a1a1aa" font-size="21">avec son jeton (JWT) :</text>
+  <text x="44" y="250" fill="#fafafa" font-size="23" font-weight="600">« je suis Aïcha »</text>
+
+  <line x1="364" y1="165" x2="428" y2="165" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Postgres adds the rule -->
+  <rect x="432" y="40" width="340" height="250" rx="20" fill="#0f1a15" stroke="#3ecf8e" stroke-width="3"/>
+  <text x="456" y="88" fill="#3ecf8e" font-size="23" font-weight="700">Postgres ajoute la règle</text>
+  <rect x="456" y="110" width="292" height="100" rx="10" fill="#18181b"/>
+  <text x="472" y="150" fill="#fafafa" font-size="21" font-family="ui-monospace, Menlo, Consolas, monospace">where author_id</text>
+  <text x="472" y="186" fill="#3ecf8e" font-size="21" font-family="ui-monospace, Menlo, Consolas, monospace">  = auth.uid()</text>
+  <text x="456" y="254" fill="#a1a1aa" font-size="20">automatiquement, toujours</text>
+
+  <line x1="776" y1="165" x2="840" y2="165" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Rows -->
+  <g font-size="21">
+    <rect x="844" y="40" width="336" height="250" rx="20" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+    <text x="866" y="84" fill="#a1a1aa">table questions</text>
+    <g transform="translate(862,100)">
+      <rect width="300" height="40" rx="8" fill="#3f1d1d"/>
+      <text x="14" y="27" fill="#fca5a5" text-decoration="line-through">Aïcha · …</text>
+      <text x="290" y="27" text-anchor="end" fill="#fca5a5" font-weight="700">supprimée</text>
+    </g>
+    <g transform="translate(862,148)"><rect width="300" height="40" rx="8" fill="#27272a"/><text x="14" y="27" fill="#fafafa">Mohamed · …</text><text x="290" y="27" text-anchor="end" fill="#3ecf8e" font-weight="700">intacte</text></g>
+    <g transform="translate(862,196)"><rect width="300" height="40" rx="8" fill="#27272a"/><text x="14" y="27" fill="#fafafa">Fatimetou · …</text><text x="290" y="27" text-anchor="end" fill="#3ecf8e" font-weight="700">intacte</text></g>
+    <g transform="translate(862,244)"><rect width="300" height="40" rx="8" fill="#27272a" opacity=".6"/><text x="14" y="27" fill="#fafafa" opacity=".6">Sidi · …</text><text x="290" y="27" text-anchor="end" fill="#3ecf8e" font-weight="700" opacity=".6">intacte</text></g>
+  </g>
+
+  <text x="600" y="380" text-anchor="middle" fill="#fafafa" font-size="30" font-weight="700">La clé publique ouvre la porte. La RLS décide quelles lignes.</text>
+  <text x="600" y="430" text-anchor="middle" fill="#a1a1aa" font-size="24">Même règle pour l’API, le Realtime et le Storage : écrite une fois, dans la base.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a1a1aa"/>
+    </marker>
+  </defs>
+
+  <!-- Client -->
+  <rect x="30" y="245" width="200" height="130" rx="18" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+  <text x="130" y="300" text-anchor="middle" fill="#fafafa" font-size="30" font-weight="700">App</text>
+  <text x="130" y="335" text-anchor="middle" fill="#a1a1aa" font-size="20">web · mobile</text>
+
+  <line x1="234" y1="310" x2="316" y2="310" stroke="#a1a1aa" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- Your API server -->
+  <rect x="320" y="30" width="470" height="560" rx="22" fill="#18181b" stroke="#f59e0b" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="555" y="78" text-anchor="middle" fill="#fafafa" font-size="30" font-weight="700">Ton serveur API</text>
+  <text x="555" y="110" text-anchor="middle" fill="#a1a1aa" font-size="20">Express, Django, Laravel…</text>
+  <g font-size="21" fill="#fafafa">
+    <g transform="translate(350,135)"><rect width="410" height="58" rx="12" fill="#27272a"/><rect width="8" height="58" rx="4" fill="#f59e0b"/><text x="26" y="37">Routes + validation</text></g>
+    <g transform="translate(350,205)"><rect width="410" height="58" rx="12" fill="#27272a"/><rect width="8" height="58" rx="4" fill="#f59e0b"/><text x="26" y="37">Connexion, mots de passe, emails</text></g>
+    <g transform="translate(350,275)"><rect width="410" height="58" rx="12" fill="#27272a"/><rect width="8" height="58" rx="4" fill="#f59e0b"/><text x="26" y="37">Permissions : if (user.id === …)</text></g>
+    <g transform="translate(350,345)"><rect width="410" height="58" rx="12" fill="#27272a"/><rect width="8" height="58" rx="4" fill="#f59e0b"/><text x="26" y="37">Upload de fichiers</text></g>
+    <g transform="translate(350,415)"><rect width="410" height="58" rx="12" fill="#27272a"/><rect width="8" height="58" rx="4" fill="#f59e0b"/><text x="26" y="37">WebSockets (temps réel)</text></g>
+    <g transform="translate(350,485)"><rect width="410" height="58" rx="12" fill="#27272a"/><rect width="8" height="58" rx="4" fill="#f59e0b"/><text x="26" y="37">Tâches, webhooks, paiements</text></g>
+  </g>
+
+  <!-- Services you host -->
+  <line x1="794" y1="150" x2="886" y2="120" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="794" y1="310" x2="886" y2="310" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="794" y1="470" x2="886" y2="500" stroke="#a1a1aa" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g>
+    <path d="M890,80 a135,22 0 0,1 270,0 v80 a135,22 0 0,1 -270,0 z" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+    <ellipse cx="1025" cy="80" rx="135" ry="22" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+    <text x="1025" y="150" text-anchor="middle" fill="#fafafa" font-size="24" font-weight="600">Base de données</text>
+  </g>
+  <rect x="890" y="255" width="270" height="110" rx="18" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+  <text x="1025" y="305" text-anchor="middle" fill="#fafafa" font-size="24" font-weight="600">Fichiers</text>
+  <text x="1025" y="337" text-anchor="middle" fill="#a1a1aa" font-size="19">S3, disque…</text>
+  <rect x="890" y="445" width="270" height="110" rx="18" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+  <text x="1025" y="495" text-anchor="middle" fill="#fafafa" font-size="24" font-weight="600">Service d’emails</text>
+  <text x="1025" y="527" text-anchor="middle" fill="#a1a1aa" font-size="19">SMTP, API…</text>
+
+  <text x="600" y="628" text-anchor="middle" fill="#fbbf24" font-size="24" font-weight="600">Chaque boîte : à coder · à héberger · à sécuriser · à maintenir</text>
+</svg>
