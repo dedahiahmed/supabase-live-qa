@@ -18,15 +18,13 @@ style: |
   }
   section::after { color: #52525b; font-size: 18px; }
   h1 { color: #fff; font-size: 62px; line-height: 1.1; margin-bottom: 16px; }
-  h2 { color: var(--green); font-size: 48px; margin-bottom: 20px; }
+  h2 { color: var(--green); font-size: 46px; margin-bottom: 24px; }
   h3 { color: var(--muted); font-size: 28px; font-weight: 500; }
   strong { color: var(--green); }
-  em { color: #fbbf24; font-style: normal; }
   a { color: var(--green); }
   code { background: #18181b; color: #e4e4e7; border-radius: 6px; padding: 2px 8px; }
   pre { background: #18181b !important; border-radius: 16px; font-size: 25px; line-height: 1.45; }
   pre code { background: transparent; padding: 0; }
-  blockquote { border-left: 6px solid var(--green); color: #e4e4e7; padding-left: 24px; }
   table { font-size: 25px; border-collapse: collapse; }
   th { background: #18181b; color: var(--green); border: 1px solid #27272a; }
   td { background: #111113; border: 1px solid #27272a; }
@@ -36,13 +34,20 @@ style: |
   section.part { justify-content: center; background: radial-gradient(circle at 80% 20%, #12382a 0%, #0b0b0c 55%); }
   section.part h1 { font-size: 80px; }
   section.step h2::before { content: "LIVE · "; color: #fbbf24; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .big { font-size: 56px; font-weight: 800; line-height: 1.2; color: #fff; }
+  .sub { font-size: 30px; color: var(--muted); margin-top: 24px; line-height: 1.4; }
+  .link { font-size: 50px; font-weight: 800; color: var(--green); word-break: break-all; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .card { background: #18181b; border: 1px solid #27272a; border-radius: 18px; padding: 18px 22px; }
-  .card b { color: var(--green); display: block; font-size: 28px; }
-  .card span { color: var(--muted); font-size: 22px; }
+  .card { background: #18181b; border: 1px solid #27272a; border-radius: 20px; padding: 22px 26px; }
+  .card b { color: var(--green); display: block; font-size: 30px; margin-bottom: 6px; }
+  .card span { color: #d4d4d8; font-size: 26px; line-height: 1.35; display: block; }
+  .card i { color: var(--muted); font-size: 22px; font-style: normal; display: block; margin-top: 8px; }
+  .word { background: #18181b; border: 1px solid #27272a; border-radius: 20px; padding: 26px; text-align: center; font-size: 36px; font-weight: 700; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+  .steps div { background: #18181b; border: 1px solid #27272a; border-radius: 20px; padding: 24px; font-size: 28px; line-height: 1.3; }
+  .steps div::before { counter-increment: step; content: counter(step); display: block; color: var(--green); font-size: 44px; font-weight: 800; }
   .small { font-size: 24px; color: var(--muted); }
-  .big { font-size: 44px; font-weight: 700; line-height: 1.25; }
 ---
 
 <!-- _class: lead invert -->
@@ -52,60 +57,56 @@ style: |
 
 ## Comprendre Supabase
 
-### Supabase Builder · Nouakchott · @dedahiahmed
+### Supabase Builder · Nouakchott
 
 <!--
-⏱ 0:00 → 0:01
+Temps : 0:00 → 0:01
 
 Bonjour à tous, merci d'être là.
-Aujourd'hui on part d'un dossier vide et on finit avec une vraie application en ligne, avec une base de données, des comptes, de la sécurité, du temps réel et des fichiers.
-Avant de commencer : sortez vos téléphones.
-
-ACTION : passer à l'onglet du navigateur « écran du projecteur » (https://supabase-live-qa.vercel.app/s/<CODE>/screen).
+Aujourd'hui on part d'un dossier vide, et on finit avec une vraie application en ligne : base de données, comptes, sécurité, temps réel, fichiers.
+Et vous allez l'utiliser pendant tout le talk.
 -->
 
 ---
 
 <!-- _class: lead invert -->
 
-# Sortez vos téléphones 📱
+## Participez
 
-<div class="big">
+<div class="sub">Ouvrez le lien dans le chat de Google Meet :</div>
 
-Scannez le QR code à l'écran
-Posez vos questions **pendant tout le talk**
-Votez pour les meilleures
+<div class="link">supabase-live-qa.vercel.app/s/WCECUV</div>
 
-</div>
-
-### Français · العربية · English : toutes les langues marchent
+<div class="sub">Posez vos questions, votez pour les meilleures.<br>En français, en arabe ou en anglais.</div>
 
 <!--
-⏱ 0:01 → 0:03
+Temps : 0:01 → 0:03
 
-ACTION : afficher l'onglet « écran » (QR code + questions). Laisser 30 secondes pour scanner.
-ACTION : depuis votre téléphone (vous êtes le speaker), lancer le sondage 1 :
-  « Avez-vous déjà construit un backend ? » → Jamais / Un peu / Oui, souvent
+ACTION : coller dans le chat Meet : https://supabase-live-qa.vercel.app/s/WCECUV
+ACTION : partager l'onglet de l'écran de la session (/s/WCECUV/screen) pendant 1 minute.
+ACTION : depuis votre téléphone (speaker), lancer le sondage 1 : « Avez-vous déjà construit un backend ? » → Jamais / Un peu / Oui, souvent
 
-À dire :
-« Les questions que vous posez maintenant, on y répond à la fin. Votez pour celles qui vous intéressent : les plus votées passent en premier. »
-Quand les barres bougent : « Ce que vous voyez bouger, c'est une base de données qui pousse les changements en direct vers l'écran. Cette application, je vais la reconstruire devant vous, de zéro, dans une heure. »
+À dire : « Les questions que vous posez maintenant, on y répond à la fin. Votez : les plus votées passent en premier. »
+Quand les barres bougent : « Ce que vous voyez bouger, c'est une base de données qui envoie les changements en direct. Cette application, je vais la reconstruire devant vous, de zéro. »
 -->
 
 ---
 
 ## Le programme
 
-1. **Le BaaS** : c'est quoi, pourquoi ça compte · *6 min*
-2. **Backend classique vs Supabase** · *6 min*
-3. **Comment marche Supabase**, module par module · *15 min*
-4. **Live** : on construit l'app, de zéro jusqu'en ligne · *50 min*
-5. **Vos questions** · *10 min*
+1. Le Backend-as-a-Service
+2. Backend classique vs Supabase
+3. Rien de nouveau à tester
+4. Open source
+5. Comment ça marche, avec Supabase Studio
+6. La sécurité
+7. L'IA et votre base
+8. **Live** : on construit l'app, de zéro jusqu'en ligne
 
 <!--
-⏱ 0:03 → 0:04
+Temps : 0:03
 
-Rapide. « Un peu de théorie, beaucoup de code. Si vous connaissez déjà une partie, restez : la démo va plus loin que le tutoriel habituel, surtout sur la sécurité. »
+10 secondes. « Peu de théorie, beaucoup de démo. »
 -->
 
 ---
@@ -114,101 +115,70 @@ Rapide. « Un peu de théorie, beaucoup de code. Si vous connaissez déjà une p
 
 # 1 · Backend-as-a-Service
 
-### Louer son backend au lieu de le construire
-
 <!--
-⏱ 0:04
-Transition, 5 secondes.
+Temps : 0:03
 -->
 
 ---
 
-## Un backend, c'est quoi ?
+<!-- _class: lead invert -->
 
-Ce que l'utilisateur ne voit pas, mais sans quoi rien ne marche :
+<div class="big">Un backend, c'est la cuisine du restaurant.</div>
 
-<div class="cols">
-<div>
-
-1. 🗄️ **Stocker** les données
-2. 🔌 Une **API** pour les lire et les écrire
-3. 🔑 Savoir **qui vous êtes**
-
-</div>
-<div>
-
-4. 🛡️ Décider **qui a le droit** de faire quoi
-5. 🖼️ Garder les **fichiers**
-6. ⚡ Prévenir **en direct**
-
-</div>
-</div>
-
-<p class="small">+ votre logique à vous : paiement, email, IA…</p>
+<div class="sub">Le client voit la salle. Tout le travail se fait en cuisine.</div>
 
 <!--
-⏱ 0:04 → 0:06
+Temps : 0:03 → 0:04
 
-Image simple : un restaurant. La salle, c'est le frontend (ce que le client voit). La cuisine, c'est le backend : le stock (les données), le serveur qui prend la commande (l'API), le videur à l'entrée (qui vous êtes), les règles de la maison (qui a le droit), la réserve (les fichiers), la cloche « commande prête ! » (le temps réel).
-
-Question à la salle : « Qui a déjà codé au moins une de ces 6 choses ? Levez la main. » Puis : « Et qui en a codé les 6 ? » (en général, peu de mains).
+La salle = le frontend (l'écran, les boutons).
+La cuisine = le backend : là où on garde, on prépare et on contrôle.
 -->
 
 ---
 
-## Le problème
+## Six choses que tout backend doit faire
 
-Avant de coder **votre idée**, vous passez des semaines sur la plomberie :
-
-- mots de passe, emails de confirmation, sessions
-- routes, validation, permissions sur chaque route
-- serveur, sauvegardes, sécurité, mises à jour
-
-> Votre idée, la partie unique, arrive en dernier.
+<div class="grid3">
+<div class="word">Données</div>
+<div class="word">API</div>
+<div class="word">Connexion</div>
+<div class="word">Droits</div>
+<div class="word">Fichiers</div>
+<div class="word">Temps réel</div>
+</div>
 
 <!--
-⏱ 0:06 → 0:07
+Temps : 0:04 → 0:05
 
-Exemple concret : « Un projet de fin d'études : 3 semaines pour la connexion et les mots de passe, 1 semaine pour l'idée. Ça vous parle ? »
-Le message : ce n'est pas du temps perdu pour apprendre, mais c'est du temps perdu pour livrer.
+Données : garder les informations. API : les lire et les écrire depuis l'app. Connexion : savoir qui vous êtes. Droits : qui a le droit de faire quoi. Fichiers : photos, PDF. Temps réel : prévenir tout de suite quand quelque chose change.
+Question à la salle (chat) : « Écrivez dans le chat combien de ces 6 choses vous avez déjà codées. »
 -->
 
 ---
 
-## BaaS = Backend-as-a-Service
+<!-- _class: lead invert -->
 
-<div class="big">
-
-On **loue** le backend
-au lieu de le **construire**.
-
-</div>
-
-Comme l'électricité : on ne construit pas une centrale pour allumer une lampe.
-
-<p class="small">Exemples : Firebase (Google), <b>Supabase</b>, Appwrite, AWS Amplify…</p>
+<div class="big">Le problème : des semaines de plomberie avant d'écrire votre idée.</div>
 
 <!--
-⏱ 0:07 → 0:08
+Temps : 0:05 → 0:06
+
+Exemple : un projet de fin d'études. Trois semaines pour la connexion et les mots de passe. Une semaine pour l'idée.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Backend-as-a-Service : on loue le backend au lieu de le construire.</div>
+
+<div class="sub">Comme l'électricité : personne ne construit sa centrale pour allumer une lampe.</div>
+
+<!--
+Temps : 0:06 → 0:07
 
 Les 6 briques sont déjà prêtes, testées, sécurisées. Vous les configurez au lieu de les coder.
-Firebase est le plus connu. Supabase est la version « open source et SQL ».
--->
-
----
-
-## Pourquoi ça compte ici
-
-- Petites équipes, étudiants, freelances : **livrer en jours**, pas en mois
-- Un **plan gratuit** pour apprendre et lancer un premier produit
-- Supabase = **Postgres** : du SQL standard, une compétence qui reste
-- **Open source** : on peut l'héberger soi-même si besoin
-
-<!--
-⏱ 0:08 → 0:09
-
-Contexte local : les startups et freelances ici ont peu de temps et peu de budget. Le BaaS enlève les deux freins.
-Le SQL que vous apprenez avec Supabase sert partout : banques, télécoms, administrations utilisent Postgres ou des bases SQL.
+Exemples : Firebase (Google), Supabase, Appwrite.
 -->
 
 ---
@@ -218,8 +188,7 @@ Le SQL que vous apprenez avec Supabase sert partout : banques, télécoms, admin
 # 2 · Backend classique vs Supabase
 
 <!--
-⏱ 0:09
-Transition.
+Temps : 0:07
 -->
 
 ---
@@ -229,11 +198,10 @@ Transition.
 ![w:1060 center](diagrams/traditional.svg)
 
 <!--
-⏱ 0:09 → 0:11
+Temps : 0:07 → 0:09
 
-Lire le schéma de gauche à droite.
-« Votre app parle à VOTRE serveur. Dans ce serveur, vous écrivez tout : les routes, la connexion, les permissions avec des if partout, l'upload, les WebSockets… Et derrière, vous hébergez encore une base, un stockage de fichiers, un service d'emails. »
-Insister sur la phrase en bas : chaque boîte = du code à écrire, un serveur à payer, une faille possible, une mise à jour à faire.
+Lire de gauche à droite : votre app parle à VOTRE serveur. Dans ce serveur, vous écrivez tout. Et derrière, vous hébergez encore une base, des fichiers, des emails.
+Chaque boîte : du code à écrire, un serveur à payer, une faille possible.
 -->
 
 ---
@@ -243,358 +211,471 @@ Insister sur la phrase en bas : chaque boîte = du code à écrire, un serveur �
 ![w:1060 center](diagrams/supabase.svg)
 
 <!--
-⏱ 0:11 → 0:13
+Temps : 0:09 → 0:10
 
-« Tout tourne autour de Postgres. Les modules autour sont déjà là : l'API, la connexion, le temps réel, les fichiers, le code serveur. »
-« Votre travail : le schéma SQL (les tables), les règles (qui a le droit), et l'interface. »
-Important : l'app parle directement à Supabase avec une clé PUBLIQUE. Garder cette idée en tête : on y revient avec la sécurité.
+Tout tourne autour de Postgres. Les modules sont déjà là.
+Votre travail : les tables, les règles, et l'interface.
 -->
 
 ---
 
-## Ce que vous construisez vs ce que vous recevez
+<!-- _class: lead invert -->
 
-| Besoin | Backend classique | Supabase |
-| --- | --- | --- |
-| API | Écrire chaque route | **Générée** depuis vos tables |
-| Connexion | Mots de passe, emails, sessions | **Auth prête** : email, Google, anonyme… |
-| Permissions | Des `if` dans chaque route | **Règles RLS** dans la base |
-| Fichiers | Serveur S3 + droits | **Storage** + les mêmes règles |
-| Temps réel | Serveur WebSocket | **Realtime** : un abonnement |
-| Code serveur | Votre serveur | **Edge Functions** |
+<div class="big">Vous écrivez les tables.<br>Supabase écrit l'API.</div>
 
 <!--
-⏱ 0:13 → 0:14
+Temps : 0:10 → 0:11
 
-Ne pas lire tout le tableau. Prendre 2 lignes : l'API (zéro ligne de code) et les permissions (dans la base, pas dans chaque route).
--->
-
----
-
-## Soyons honnêtes : les limites
-
-- Le **coût** monte avec beaucoup d'utilisateurs : comparez avant de lancer en grand
-- Logique très complexe ? **Edge Functions**, ou votre propre serveur à côté
-- Il faut **comprendre SQL et la RLS** : c'est le prix de la simplicité
-- Dépendance ? **Faible** : c'est du Postgres, open source, exportable
-
-<!--
-⏱ 0:14 → 0:15
-
-La crédibilité vient d'ici : ne pas vendre de la magie.
-Quand NE PAS l'utiliser : traitement lourd et long (vidéo, calcul), besoin d'un contrôle total de l'infrastructure, ou contraintes légales d'hébergement (mais auto-hébergeable).
-
-ACTION : lancer le sondage 2 depuis votre téléphone :
-  « Qu'est-ce qui vous prend le plus de temps ? » → La connexion / Les permissions / L'API / Le déploiement
-Commenter le résultat en une phrase au début de la partie 3.
+La phrase à retenir du talk. On va la voir en vrai dans quelques minutes, avec Postman.
 -->
 
 ---
 
 <!-- _class: part invert -->
 
-# 3 · Comment marche Supabase
-
-### Postgres au centre, puis chaque module
+# 3 · Rien de nouveau à tester
 
 <!--
-⏱ 0:15
-Transition. Commenter le sondage 2 en une phrase.
--->
-
----
-
-## Tout part de Postgres
-
-- Une **vraie base PostgreSQL**, à vous
-- Tables, relations, contraintes, triggers, fonctions : **tout le SQL**
-- Les autres modules sont des services **autour** de Postgres
-- Vos données restent du SQL standard : un `pg_dump`, et vous partez quand vous voulez
-
-<!--
-⏱ 0:15 → 0:17
-
-Postgres a plus de 35 ans, il est utilisé partout, il est gratuit. Supabase ne réinvente pas la base : il ajoute des outils autour.
-Mentionner Supabase Studio : l'interface web pour voir et modifier les tables (on la verra dans la démo).
--->
-
----
-
-## Database + API automatique
-
-<div class="cols">
-<div>
-
-Vous écrivez une table :
-
-```sql
-create table questions (
-  id bigint generated always
-    as identity primary key,
-  body text not null
-);
-```
-
-</div>
-<div>
-
-L'API existe déjà :
-
-```js
-const { data } = await supabase
-  .from('questions')
-  .select('*')
-```
-
-<p class="small">PostgREST lit votre schéma et crée l'API REST. Zéro ligne d'API à écrire.</p>
-
-</div>
-</div>
-
-<!--
-⏱ 0:17 → 0:18:30
-
-« Une table = une route REST. Les filtres, le tri, la pagination, les jointures : tout est inclus. »
-« On le verra en vrai à l'étape 2, avec un simple curl. »
--->
-
----
-
-## Une table est privée tant que vous ne la partagez pas
-
-```sql
-grant select on questions to anon, authenticated;
-grant insert (session_id, body) on questions
-  to authenticated;
-```
-
-- `anon` = visiteur **non connecté** · `authenticated` = **connecté**
-- On choisit même les **colonnes** : personne ne peut écrire `votes_count`
-
-<!--
-⏱ 0:18:30 → 0:19:30
-
-Nouveauté : sur les nouveaux projets Supabase, une table créée en SQL n'est plus visible par l'API tant qu'on ne fait pas GRANT.
-C'est la première couche : quelles TABLES et quelles COLONNES. La RLS, plus tard, décide quelles LIGNES.
--->
-
----
-
-## Auth : savoir qui vous êtes
-
-- Email + mot de passe, **lien magique**, téléphone, Google, GitHub… et **anonyme**
-- Chaque requête porte un jeton (JWT) : « je suis l'utilisateur X »
-- Dans la base, `auth.uid()` = l'utilisateur qui fait la requête
-
-```js
-await supabase.auth.signInAnonymously()      // le public
-await supabase.auth.signInWithOtp({ email }) // le speaker
-```
-
-<!--
-⏱ 0:19:30 → 0:21:30
-
-La connexion anonyme est parfaite pour un événement : pas d'email, pas de mot de passe, et pourtant chaque personne a un vrai identifiant. On peut la convertir en vrai compte plus tard.
-Le lien magique : on reçoit un email, on clique, on est connecté. Pas de mot de passe à oublier.
-Le point clé : auth.uid() dans le SQL. C'est le pont entre la connexion et la base.
+Temps : 0:11
 -->
 
 ---
 
 <!-- _class: lead invert -->
 
-## Le vrai sujet
+<div class="big">Supabase n'invente rien.<br>C'est sa force.</div>
 
-<div class="big">
-
-La clé publique est dans le navigateur.
-N'importe qui peut la voir (F12).
-
-**Alors qui empêche quelqu'un
-d'effacer toutes les questions ?**
-
-</div>
+<div class="sub">Il assemble des outils open source qui tournent en production depuis des années.</div>
 
 <!--
-⏱ 0:21:30 → 0:22
+Temps : 0:11 → 0:12
 
-Laisser 3 secondes de silence après la question.
-« Dans un backend classique, c'est votre serveur qui vérifie. Ici, l'app parle directement à la base. Donc c'est la base qui doit vérifier. »
+Un point qui rassure : on ne vous demande pas de faire confiance à une technologie toute neuve.
 -->
 
 ---
 
-## Row Level Security = un WHERE automatique
+## Des briques éprouvées
+
+<div class="grid3">
+<div class="card"><b>PostgreSQL</b><span>La base de données</span><i>depuis 1996</i></div>
+<div class="card"><b>PostgREST</b><span>L'API automatique</span><i>depuis 2014</i></div>
+<div class="card"><b>GoTrue</b><span>La connexion</span><i>créé par Netlify</i></div>
+<div class="card"><b>S3</b><span>Le stockage de fichiers</span><i>le standard du cloud</i></div>
+<div class="card"><b>Elixir</b><span>Le temps réel</span><i>sur la machine Erlang, celle de WhatsApp</i></div>
+<div class="card"><b>Deno</b><span>Les fonctions serveur</span><i>du créateur de Node.js</i></div>
+</div>
+
+<!--
+Temps : 0:12 → 0:14
+
+Prendre 2 ou 3 cartes, pas toutes.
+PostgreSQL : utilisé par des banques, des télécoms, des administrations. PostgREST : lit votre base et en fait une API. GoTrue : le service de connexion, venu de Netlify. Le stockage parle S3, le standard du cloud.
+Message : ce sont des outils connus, testés par des millions de développeurs. Supabase les assemble et les rend simples.
+-->
+
+---
+
+<!-- _class: part invert -->
+
+# 4 · Open source
+
+<!--
+Temps : 0:14
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Tout le code est public.</div>
+
+<div class="sub">github.com/supabase · licences libres (Apache 2.0, MIT, PostgreSQL)</div>
+
+<!--
+Temps : 0:14 → 0:15
+
+Vous pouvez lire le code, le corriger, proposer des améliorations. Des milliers de contributeurs le font.
+-->
+
+---
+
+## Hébergez-le où vous voulez
+
+<div class="grid3">
+<div class="card"><b>Le cloud</b><span>supabase.com</span><i>gratuit pour commencer</i></div>
+<div class="card"><b>Votre serveur</b><span>avec Docker</span><i>vos données chez vous</i></div>
+<div class="card"><b>Votre laptop</b><span>npx supabase start</span><i>même sans internet</i></div>
+</div>
+
+<!--
+Temps : 0:15 → 0:16
+
+Le même Supabase, à trois endroits. La démo live de tout à l'heure tourne sur mon laptop.
+Pour une administration ou une entreprise qui doit garder ses données en Mauritanie : l'auto-hébergement est possible.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Vous partez quand vous voulez.</div>
+
+<div class="sub">Vos données restent du Postgres standard.</div>
+
+<!--
+Temps : 0:16
+
+La peur classique avec un BaaS : être enfermé. Ici, un export Postgres et vous partez.
+-->
+
+---
+
+<!-- _class: part invert -->
+
+# 5 · Comment ça marche
+
+<!--
+Temps : 0:16
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Tout part de Postgres.</div>
+
+<div class="sub">Une vraie base de données. Les autres modules tournent autour.</div>
+
+<!--
+Temps : 0:16 → 0:17
+-->
+
+---
+
+## Supabase Studio : votre backend dans le navigateur
+
+![w:1000 center](diagrams/studio.png)
+
+<!--
+Temps : 0:17 → 0:18
+
+Studio, c'est le tableau de bord : les tables comme un tableur, l'éditeur SQL, les utilisateurs, les fichiers, les logs.
+Celui-ci tourne sur mon laptop. Le même existe dans le cloud, sur supabase.com.
+-->
+
+---
+
+## Démo : une table, et l'API existe déjà
+
+<div class="steps">
+<div>Je crée la table <strong>books</strong> dans Studio</div>
+<div>J'ajoute des livres, comme dans un tableur</div>
+<div>Je les lis et j'en ajoute depuis <strong>Postman</strong></div>
+</div>
+
+<!--
+Temps : 0:18 → 0:23  (5 min, voir demo-script.md, « Démo Studio + Postman »)
+
+1. Studio local (http://127.0.0.1:54323) → SQL Editor → coller postman/books.sql → Run.
+2. Table Editor → books → Insert row : « Le Petit Prince », puis « ألف ليلة وليلة ».
+3. Postman (collection et environnement « Local » importés avant le talk) → dossier « 1 · Ma nouvelle table (books) » → « Lire tous les livres » → Send : le JSON arrive.
+4. « Ajouter un livre » → Send. Retour dans Studio, rafraîchir : le livre est là.
+
+À dire : « Je n'ai écrit aucune ligne d'API. La table existe, donc l'API existe. »
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Zéro ligne d'API.</div>
+
+<div class="sub">Lire, ajouter, chercher, modifier, supprimer : tout est déjà là.</div>
+
+<!--
+Temps : 0:23
+
+Laisser 2 secondes. Puis : « Et la connexion des utilisateurs ? Aussi simple. »
+-->
+
+---
+
+## Connexion en une ligne
+
+```js
+await supabase.auth.signInAnonymously()
+```
+
+<div class="sub">Email, lien magique, mot de passe, Google, GitHub, téléphone, ou anonyme.</div>
+
+<!--
+Temps : 0:23 → 0:24
+
+La connexion anonyme : parfaite pour un événement. Pas d'email, pas de mot de passe, et pourtant chaque personne a son identifiant.
+C'est ce que vous utilisez en ce moment dans l'app.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">La clé est dans le navigateur.<br>Alors qui protège les données ?</div>
+
+<!--
+Temps : 0:24
+
+3 secondes de silence. « Dans un backend classique, c'est votre serveur. Ici, c'est la base elle-même. »
+-->
+
+---
+
+## Row Level Security : une règle sur chaque ligne
 
 ![w:1100 center](diagrams/rls.svg)
 
 <!--
-⏱ 0:22 → 0:23:30
+Temps : 0:24 → 0:26
 
-Lire le schéma : Aïcha envoie « delete from questions ». Postgres ajoute tout seul « where author_id = auth.uid() ». Résultat : seule sa question part. Les autres sont invisibles pour elle.
-La même règle protège l'API, le temps réel et les fichiers. On l'écrit une seule fois, dans la base.
--->
-
----
-
-## Une règle RLS
-
-```sql
-alter table questions enable row level security;
-
-create policy "Chacun supprime ses questions"
-  on questions for delete to authenticated
-  using (author_id = auth.uid());
-```
-
-> RLS activée = **tout est interdit**, sauf ce qu'une règle autorise.
-
-<!--
-⏱ 0:23:30 → 0:24:30
-
-Lire la règle à voix haute comme une phrase : « sur la table questions, pour supprimer, quand on est connecté, seulement si author_id est égal à moi ».
-Le piège classique : oublier d'activer la RLS. Supabase affiche un avertissement dans le dashboard (Security Advisor).
+Aïcha demande d'effacer toutes les questions. Postgres ajoute tout seul la règle « seulement les siennes ». Résultat : une seule ligne effacée.
+Une règle écrite une fois, dans la base, qui protège tout. On la verra en vrai à l'étape 4 du live.
 -->
 
 ---
 
 <!-- _class: lead invert -->
 
-## Quiz ⚡
+<div class="big">Des fichiers, avec les mêmes règles.</div>
 
-<div class="big">
-
-Aïcha est connectée et lance :
-`delete from questions;`
-
-Combien de questions disparaissent ?
-
-</div>
-
-### A. Toutes · B. Seulement les siennes · C. Aucune → répondez sur votre téléphone
+<div class="sub">Photos, PDF, vidéos : chacun écrit dans son dossier.</div>
 
 <!--
-⏱ 0:24:30 → 0:26
-
-ACTION : lancer le sondage 3 depuis votre téléphone :
-  « Aïcha lance delete from questions. Combien disparaissent ? » → Toutes / Seulement les siennes / Aucune
-Attendre 30-40 secondes, montrer l'écran.
-Réponse : B. Seulement les siennes (avec la règle de la slide précédente). Sans RLS : A, toutes. Avec la RLS activée mais aucune règle de suppression : C, aucune.
-C'est une bonne occasion de redire : RLS activée sans règle = tout interdit.
+Temps : 0:26
+Storage. Une phrase suffit, la démo vient à l'étape 6.
 -->
 
 ---
 
-## Storage : les fichiers
+<!-- _class: lead invert -->
 
-- Des **buckets** (des dossiers) pour les photos, PDF, vidéos
-- **Les mêmes règles RLS** : « chacun écrit dans son dossier »
-
-```sql
-create policy "Mon dossier" on storage.objects
-  for insert to authenticated
-  with check (
-    (storage.foldername(name))[1] = auth.uid()::text
-  );
-```
+<div class="big">Une ligne change.<br>Tous les écrans le voient.</div>
 
 <!--
-⏱ 0:26 → 0:27
-
-Les fichiers sont décrits dans une table (storage.objects), donc la même RLS s'applique.
-Bucket public = lisible par URL (photos de profil). Bucket privé = lien signé temporaire (factures, documents).
+Temps : 0:26 → 0:27
+Realtime. Vous l'avez vu au début avec le sondage.
 -->
 
 ---
 
-## Realtime : en direct
+<!-- _class: lead invert -->
 
-- **Postgres Changes** : être prévenu quand une ligne change
-- **Broadcast** : messages entre clients · **Presence** : qui est en ligne
+<div class="big">Votre code serveur, sans serveur.</div>
 
-```js
-supabase.channel('questions')
-  .on('postgres_changes',
-      { event: '*', schema: 'public', table: 'questions' },
-      (change) => render(change))
-  .subscribe()
-```
-
-<p class="small">Chaque changement part vers chaque écran connecté : 1 vote × 100 téléphones = 100 messages. Plan gratuit : 100 messages/seconde.</p>
+<div class="sub">Edge Functions : paiements, emails, IA, tout ce qui ne doit pas être dans le navigateur.</div>
 
 <!--
-⏱ 0:27 → 0:28:30
-
-La RLS s'applique aussi : chacun ne reçoit que les lignes qu'il a le droit de lire.
-Le piège de l'échelle : un changement est envoyé à chaque abonné. Dans notre app, seul l'écran du projecteur écoute chaque vote de sondage ; les téléphones écoutent les questions. On le verra à l'étape 5.
+Temps : 0:27
+Dans notre app : une fonction vérifie que les questions sont polies avant de les enregistrer.
 -->
 
 ---
 
-## Edge Functions : votre code serveur
+<!-- _class: part invert -->
 
-- Du **TypeScript côté serveur**, près de la base (Deno)
-- Pour ce qui ne doit **pas** être dans le navigateur :
-  clés secrètes, paiements, emails, IA, webhooks
-- Notre exemple : `ask` filtre les gros mots et le spam **avant** d'enregistrer
+# 6 · La sécurité
 
 <!--
-⏱ 0:28:30 → 0:29
-
-« Tout ne peut pas être une règle SQL. Quand il faut une clé secrète ou de la logique (appeler une API de paiement, envoyer un email, vérifier un contenu), on écrit une Edge Function. »
+Temps : 0:27
 -->
 
 ---
 
-## Récap : 6 modules autour de Postgres
+<!-- _class: lead invert -->
+
+<div class="big">Supabase s'occupe des serveurs.</div>
+
+<div class="sub">Maintenance du système, infrastructure, sauvegardes, surveillance.<br>Vous : vos règles et vos clés.</div>
+
+<!--
+Temps : 0:27 → 0:28
+
+C'est le « modèle de responsabilité partagée » de Supabase : eux l'infrastructure, vous votre application.
+Les mises à jour de Postgres se font en un clic depuis le dashboard.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Chiffré partout.</div>
+
+<div class="sub">Sur le disque (AES-256) et sur le réseau (TLS).<br>SOC 2 Type 2 · HIPAA · ISO 27001</div>
+
+<!--
+Temps : 0:28
+
+AES-256 : le même chiffrement que les banques pour les données stockées. TLS : le cadenas du navigateur.
+SOC 2, HIPAA, ISO 27001 : des audits externes, faits chaque année.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">« L'IA a cassé RSA » ?</div>
+
+<div class="sub">Non. Rumeur de novembre 2026, sans preuve publique.<br>Le 2 décembre, les agences américaines ont dit : des découvertes faites avec l'IA touchent une partie de la cryptographie actuelle, sans menace immédiate.</div>
+
+<!--
+Temps : 0:28 → 0:29
+
+Vous avez peut-être vu passer ce titre. La réalité :
+- aucune preuve publique que RSA-2048 soit cassé ;
+- le 2 décembre 2026, la Maison-Blanche (ONCD), la NSA et la CISA ont publié une déclaration : des découvertes de développeurs d'IA américains touchent « une partie de la cryptographie utilisée aujourd'hui », sans nommer d'algorithme, et sans « menace immédiate et généralisée ».
+Le vrai sujet : préparer la cryptographie « post-quantique ». Et Supabase s'y prépare déjà.
+-->
+
+---
+
+## Supabase est déjà en route
 
 <div class="grid3">
-<div class="card"><b>Database</b><span>vos tables + API automatique</span></div>
-<div class="card"><b>Auth</b><span>qui vous êtes : auth.uid()</span></div>
+<div class="card"><b>2025</b><span>Jetons signés par des clés asymétriques</span><i>changeables sans coupure</i></div>
+<div class="card"><b>Aujourd'hui</b><span>Connexions protégées par un échange de clés post-quantique</span><i>TLS 1.3, clients récents</i></div>
+<div class="card"><b>Ensuite</b><span>Signatures post-quantiques (ML-DSA)</span><i>sans casser les projets</i></div>
+</div>
+
+<!--
+Temps : 0:29
+
+Source : blog Supabase du 4 décembre 2026, « Post-quantum cryptography and your Supabase project ».
+- 2025 : fin du secret partagé ; les jetons sont signés par des clés asymétriques (ES256 par défaut), qu'on peut changer sans coupure.
+- Aujourd'hui : les API du projet négocient déjà un échange de clés hybride post-quantique avec les clients compatibles (TLS 1.3).
+- Ensuite : des courbes plus grandes (ES384, ES512), puis les signatures post-quantiques (ML-DSA). Chaque changement sera annoncé avec une période de migration.
+Les données chiffrées sur le disque (AES-256) ne sont pas concernées.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">Votre part : garder vos outils à jour.</div>
+
+<div class="sub">CLI, bibliothèques, Node.js. Le reste, c'est leur travail.</div>
+
+<!--
+Temps : 0:29 → 0:30
+
+La phrase de Supabase : « Pour votre projet, la migration, c'est une mise à jour de version de votre côté, et une rotation de clés du nôtre. »
+Ce qu'il ne faut PAS faire : paniquer, rechiffrer ses données, ou revenir à un secret partagé.
+-->
+
+---
+
+<!-- _class: part invert -->
+
+# 7 · L'IA et votre base
+
+<!--
+Temps : 0:30
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">MCP : une prise standard entre l'IA et vos outils.</div>
+
+<div class="sub">Claude, Cursor, VS Code, ChatGPT… se branchent sur votre projet.</div>
+
+<!--
+Temps : 0:30 → 0:31
+
+MCP (Model Context Protocol) : un standard ouvert. Comme l'USB : une seule prise, et tous les assistants IA peuvent parler à vos outils.
+-->
+
+---
+
+## Deux façons de brancher l'IA
+
+<div class="grid2">
+<div class="card"><b>MCP Supabase</b><span>L'IA voit votre projet : tables, migrations, logs, documentation.</span><i>officiel, cloud et local</i></div>
+<div class="card"><b>MCP Postgres</b><span>L'IA lit le schéma et les données de n'importe quelle base Postgres.</span><i>Supabase ou pas</i></div>
+</div>
+
+<!--
+Temps : 0:31 → 0:32
+
+Le serveur MCP Supabase est officiel. En local, `npx supabase start` l'expose même directement (adresse affichée par `npx supabase status`).
+Conseil : brancher l'IA sur un projet de développement, ou en lecture seule sur la production.
+-->
+
+---
+
+<!-- _class: lead invert -->
+
+<div class="big">« Crée une table books avec un titre et une description. »</div>
+
+<div class="sub">Vous le demandez en français. L'IA le fait dans votre projet.</div>
+
+<!--
+Temps : 0:32 → 0:33
+
+Optionnel, 1 minute, seulement si c'est répété : montrer votre assistant IA branché sur le MCP local, et lui demander de lister les tables ou de compter les questions.
+Le message : apprendre Supabase aujourd'hui, c'est aussi apprendre à travailler avec l'IA.
+-->
+
+---
+
+## Récap : six modules autour de Postgres
+
+<div class="grid3">
+<div class="card"><b>Database</b><span>vos tables + l'API automatique</span></div>
+<div class="card"><b>Auth</b><span>qui vous êtes</span></div>
 <div class="card"><b>RLS</b><span>qui a le droit, ligne par ligne</span></div>
-<div class="card"><b>Storage</b><span>les fichiers, mêmes règles</span></div>
+<div class="card"><b>Storage</b><span>les fichiers</span></div>
 <div class="card"><b>Realtime</b><span>les changements en direct</span></div>
 <div class="card"><b>Edge Functions</b><span>le code serveur</span></div>
 </div>
 
 <!--
-⏱ 0:29 → 0:30
+Temps : 0:33 → 0:35
 
-30 secondes. « Maintenant, on construit. »
-ACTION : passer à VS Code (dossier qa-stage), police agrandie.
+30 secondes. « Maintenant, on construit l'app que vous utilisez depuis le début. »
+ACTION : partager la fenêtre VS Code (dossier qa-stage).
 -->
 
 ---
 
 <!-- _class: part invert -->
 
-# 4 · Live : de zéro à en ligne
+# 8 · Live : de zéro à en ligne
 
-### 8 étapes · un tag git par étape
+### 8 étapes, une par module
 
 <!--
-⏱ 0:30
-Suivre talk/demo-script.md. Les slides suivantes sont le filet de sécurité : si une étape casse, montrez la slide de l'étape et expliquez à partir d'elle.
+Temps : 0:35
+Suivre talk/demo-script.md. Les slides suivantes sont le filet de sécurité : si une étape casse, montrez sa slide et expliquez à partir d'elle.
 -->
 
 ---
 
 ## Le plan du live
 
-| Étape | Module | Cible |
+| Étape | Module | Fin visée |
 | --- | --- | --- |
-| 01 · Setup | Next.js + Supabase en local | 0:30 → 0:35 |
-| 02 · Database | Tables, GRANT, API automatique | → 0:42 |
-| 03 · Auth | Anonyme + lien magique | → 0:48 |
-| 04 · RLS | L'attaque, puis la défense | → 0:55 |
-| 05 · Realtime | Tout en direct | → 1:02 |
-| 06 · Storage | Photos de profil | → 1:07 |
-| 07 · Edge Function | Filtre anti-spam | → 1:13 |
-| 08 · Deploy | En ligne, vous testez | → 1:20 |
+| 01 · Setup | Next.js + Supabase en local | 0:38 |
+| 02 · Database | Les tables de l'app | 0:43 |
+| 03 · Auth | Anonyme + lien magique | 0:49 |
+| 04 · RLS | L'attaque, puis la défense | 0:56 |
+| 05 · Realtime | Tout en direct | 1:02 |
+| 06 · Storage | Photos de profil | 1:06 |
+| 07 · Edge Function | Filtre anti-spam | 1:12 |
+| 08 · Deploy | En ligne, vous testez | 1:20 |
 
 <!--
-Montrer cette slide 10 secondes au début du live, puis rester dans VS Code.
-Règles de temps : à 0:55 commencer l'étape 05 quoi qu'il arrive ; à 1:07 si l'étape 07 n'a pas commencé, sauter la 06 ; à 1:13 commencer la 08.
+10 secondes, puis VS Code.
+Règles de temps : à 0:56 commencer l'étape 05 quoi qu'il arrive ; à 1:06 si l'étape 07 n'a pas commencé, sauter la 06 ; à 1:12 commencer la 08.
 -->
 
 ---
@@ -605,17 +686,14 @@ Règles de temps : à 0:55 commencer l'étape 05 quoi qu'il arrive ; à 1:07 si 
 
 ```bash
 npx create-next-app@latest supabase-live-qa
-npm install @supabase/supabase-js @supabase/ssr
 npx supabase init
 npx supabase start   # tout Supabase, en local
 ```
 
-- `lib/supabase/client.ts` · `lib/supabase/server.ts` · `proxy.ts` : copiés de la doc
-- Studio : <http://127.0.0.1:54323>
+<div class="sub">Tout tourne sur ce laptop, dans Docker.</div>
 
 <!--
-Filet de sécurité de l'étape 01 (voir demo-script.md pour le détail).
-Message clé : Supabase complet tourne sur ce laptop, sans internet.
+Message : Supabase complet sur un laptop, sans internet.
 -->
 
 ---
@@ -626,17 +704,13 @@ Message clé : Supabase complet tourne sur ce laptop, sans internet.
 
 ```bash
 npx supabase migration new create_tables
-npx supabase db reset   # migrations + données de démo
-
-curl "$URL/rest/v1/questions?select=body" \
-     -H "apikey: $KEY"
+npx supabase db reset   # les tables + des données de démo
 ```
 
-- Les tables sont privées jusqu'au `GRANT`
-- `npm run db:types` : les types TypeScript générés depuis la base
+<div class="sub">Les tables de l'app : sessions, questions, sondages.</div>
 
 <!--
-Message clé : zéro ligne d'API, et le JSON arrive.
+Message : le schéma est dans des fichiers SQL, versionnés avec le code.
 -->
 
 ---
@@ -650,15 +724,10 @@ await supabase.auth.signInAnonymously()      // le public
 await supabase.auth.signInWithOtp({ email }) // le speaker
 ```
 
-```sql
-alter table questions add column author_id uuid
-  not null default auth.uid() references profiles (id);
-```
-
-<p class="small">Un trigger crée un profil pour chaque nouvel utilisateur. La clé primaire (question_id, user_id) = un seul vote par personne.</p>
+<div class="sub">La base remplit l'auteur toute seule : auth.uid()</div>
 
 <!--
-Message clé : auth.uid() remplit l'auteur tout seul, et l'utilisateur ne peut pas le changer.
+Message : chaque question connaît son auteur, sans que l'app puisse tricher.
 Attention : à cette étape, AUCUNE protection des lignes. C'est voulu : étape 4.
 -->
 
@@ -669,7 +738,7 @@ Attention : à cette étape, AUCUNE protection des lignes. C'est voulu : étape 
 ## 04 · RLS : l'attaque, puis la défense
 
 ```bash
-scripts/hack.sh      # => 5 questions deleted 😱
+scripts/hack.sh   # => 5 questions deleted
 ```
 
 ```sql
@@ -680,12 +749,11 @@ create policy "Authors delete their questions"
 ```
 
 ```bash
-scripts/hack.sh   # => 0 questions deleted ✅
-npm run db:test   # les règles, testées
+scripts/hack.sh   # => 0 questions deleted
 ```
 
 <!--
-Le moment fort du talk. Prendre son temps.
+Le moment fort. Prendre son temps.
 -->
 
 ---
@@ -698,18 +766,9 @@ Le moment fort du talk. Prendre son temps.
 alter publication supabase_realtime add table questions, polls, poll_options;
 ```
 
-```js
-supabase.channel('questions')
-  .on('postgres_changes', {
-      event: 'UPDATE', schema: 'public', table: 'questions',
-      filter: `session_id=eq.${sessionId}`,
-    },
-    ({ new: row }) => replaceQuestion(row))
-  .subscribe()
-```
+<div class="sub">Une ligne de SQL, un abonnement dans l'app : tous les écrans bougent.</div>
 
 <!--
-Message clé : l'événement contient la nouvelle ligne. On met juste à jour la liste.
 Montrer deux fenêtres côte à côte : téléphone et écran.
 -->
 
@@ -719,21 +778,14 @@ Montrer deux fenêtres côte à côte : téléphone et écran.
 
 ## 06 · Storage
 
-```sql
-insert into storage.buckets (id, name, public)
-values ('avatars', 'avatars', true);
-```
-
 ```js
-const path = `${userId}/${Date.now()}.jpg`
-await supabase.storage.from('avatars').upload(path, await toSmallJpeg(file))
-supabase.storage.from('avatars').getPublicUrl(path)
+await supabase.storage.from('avatars').upload(path, photo)
 ```
 
-<p class="small">Photo réduite à 256 px dans le navigateur avant l'envoi : 139 Ko → 9 Ko.</p>
+<div class="sub">La photo est réduite dans le navigateur : 4 Mo deviennent 10 Ko.</div>
 
 <!--
-Message clé : même RLS que les tables. Essayer d'écrire dans le dossier d'un autre → refusé (test pgTAP).
+Message : même RLS que les tables, chacun écrit dans son dossier.
 -->
 
 ---
@@ -742,22 +794,14 @@ Message clé : même RLS que les tables. Essayer d'écrire dans le dossier d'un 
 
 ## 07 · Edge Function
 
-```ts
-export default {
-  fetch: withSupabase({ auth: 'user' }, async (req, ctx) => {
-    // 1. longueur  2. politesse  3. anti-spam (1 question / 20 s)
-    await ctx.supabaseAdmin.from('questions')
-      .insert({ session_id, body, author_id: ctx.userClaims.id })
-  }),
-}
-```
-
 ```js
 await supabase.functions.invoke('ask', { body: { sessionId, body } })
 ```
 
+<div class="sub">La fonction vérifie : longueur, politesse, une question toutes les 20 secondes.</div>
+
 <!--
-Message clé : on retire le droit d'insérer aux utilisateurs (revoke insert). La fonction devient la seule porte d'entrée.
+Message : les utilisateurs ne peuvent plus écrire de question eux-mêmes. La fonction est la seule porte d'entrée.
 -->
 
 ---
@@ -767,16 +811,15 @@ Message clé : on retire le droit d'insérer aux utilisateurs (revoke insert). L
 ## 08 · Deploy
 
 ```bash
-npx supabase link --project-ref <ref>
-npx supabase db push --remote   # le schéma
+npx supabase db push --remote
 npx supabase functions deploy ask
-git push                        # Vercel publie
+git push   # Vercel publie
 ```
 
-<div class="big">À vous : scannez le nouveau QR code 👀</div>
+<div class="sub">À vous : ouvrez le nouveau lien dans le chat.</div>
 
 <!--
-Message clé : 4 commandes. Le code que vous avez vu naître tourne maintenant sur internet.
+Message : trois commandes, et l'app que vous avez vue naître est en ligne.
 -->
 
 ---
@@ -788,42 +831,27 @@ Message clé : 4 commandes. Le code que vous avez vu naître tourne maintenant s
 ### Les plus votées d'abord
 
 <!--
-⏱ 1:20 → 1:28
+Temps : 1:20 → 1:28
 
-ACTION : afficher l'écran du projecteur (prod). Prendre les questions dans l'ordre des votes.
-Après chaque réponse : la marquer « Répondu ✓ » depuis votre téléphone : elle descend en direct.
-Si une question est hors sujet ou impolie : la supprimer en un tap (vous êtes le speaker).
+ACTION : partager l'écran de la session (/s/WCECUV/screen). Prendre les questions dans l'ordre des votes.
+Après chaque réponse : « Répondu ✓ » depuis votre téléphone, elle descend en direct.
 -->
 
 ---
 
 ## Pour aller plus loin
 
-<div class="cols">
-<div>
-
 - L'app : **supabase-live-qa.vercel.app**
-- Le code du talk : **github.com/dedahiahmed/supabase-live-qa**
-- Docs : **supabase.com/docs**
-- Next.js + Supabase : *Server-Side Auth*
-- RLS : *Row Level Security* (guide + perf)
-- Realtime : limites et bonnes pratiques
-- `npx supabase start` : tout en local, gratuit
-
-</div>
-<div>
-
-![w:340 center](diagrams/qr-repo.svg)
-
-<p class="small" style="text-align:center">Le code, les slides et le script de la démo</p>
-
-</div>
-</div>
+- Le code, les slides et la collection Postman :
+  **github.com/dedahiahmed/supabase-live-qa**
+- La documentation : **supabase.com/docs**
+- Sur votre laptop : `npx supabase start`
 
 <!--
-⏱ 1:28 → 1:29
+Temps : 1:28 → 1:29
 
-ACTION : lancer le sondage 4 : « Vous essayez Supabase cette semaine ? » → Oui ! / Peut-être / Pas encore
+ACTION : coller les deux liens dans le chat Meet.
+ACTION : sondage 4 : « Vous essayez Supabase cette semaine ? » → Oui / Peut-être / Pas encore
 « Chaque étape du live est un tag git : clonez le dépôt et refaites la démo chez vous, étape par étape. »
 -->
 
@@ -832,13 +860,13 @@ ACTION : lancer le sondage 4 : « Vous essayez Supabase cette semaine ? » → O
 <!-- _class: lead invert -->
 <!-- _paginate: false -->
 
-# Merci ! 🙏
+# Merci
 
-### L'app : supabase-live-qa.vercel.app · le code : github.com/dedahiahmed/supabase-live-qa
+### supabase-live-qa.vercel.app · github.com/dedahiahmed/supabase-live-qa
 
 <!--
-⏱ 1:29 → 1:30
+Temps : 1:29 → 1:30
 
 Remercier les organisateurs, la communauté Supabase, le public.
-Rappeler : l'app reste en ligne ce soir, posez vos dernières questions, je réponds dans le dépôt.
+L'app reste en ligne ce soir : posez vos dernières questions.
 -->

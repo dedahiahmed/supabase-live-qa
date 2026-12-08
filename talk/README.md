@@ -1,15 +1,16 @@
 # Le talk : déroulé, slides et script
 
-**« From Zero to Backend in 90 Minutes: Understanding Supabase »** · Supabase Builder, Nouakchott.
+**« From Zero to Backend in 90 Minutes: Understanding Supabase »** · Supabase Builder, Nouakchott · **en ligne, sur Google Meet**.
 
 | Fichier | Rôle |
 | --- | --- |
 | [`slides.md`](slides.md) | Les slides (Marp), avec les notes du speaker sous chaque slide |
-| [`slides.pdf`](slides.pdf) | La version PDF : le plan B, à copier sur une clé USB et sur le téléphone |
 | [`slides.html`](slides.html) | Pour présenter : ouvrir dans Chrome, touche `p` = vue présentateur (notes + chrono) |
-| En ligne | <https://supabase-live-qa.vercel.app/slides> : la même version, depuis n’importe quel ordinateur (`p` = vue présentateur) |
-| [`demo-script.md`](demo-script.md) | Le live, étape par étape : quoi taper, quoi dire, quoi faire si ça casse |
-| [`diagrams/`](diagrams/) | Les schémas : backend classique, Supabase, RLS |
+| En ligne | <https://supabase-live-qa.vercel.app/slides> : la même version, depuis n’importe quel ordinateur |
+| [`slides.pdf`](slides.pdf) | Le plan B, avec les notes |
+| [`demo-script.md`](demo-script.md) | Les démos, étape par étape : quoi taper, quoi dire, quoi faire si ça casse |
+| [`../postman/`](../postman/) | La collection Postman et `books.sql`, pour la démo Studio + Postman |
+| [`diagrams/`](diagrams/) | Les schémas et la capture de Studio |
 
 Régénérer les exports après une modification des slides :
 
@@ -19,44 +20,77 @@ npx @marp-team/marp-cli@4.5.1 slides.md --html --allow-local-files -o slides.htm
 npx @marp-team/marp-cli@4.5.1 slides.md --html --allow-local-files --pdf-notes -o slides.pdf
 ```
 
+Puis `git push` : Vercel republie <https://supabase-live-qa.vercel.app/slides>.
+
 ---
 
 ## Le déroulé (90 minutes)
 
 | Temps | Partie | Ce qui se passe |
 | --- | --- | --- |
-| 0:00 → 0:03 | Ouverture | QR code à l’écran : le public rejoint l’app finale (déjà en ligne). **Sondage 1** : « Avez-vous déjà construit un backend ? » |
-| 0:03 → 0:09 | 1 · BaaS | Les 6 jobs d’un backend, le problème, BaaS = louer au lieu de construire, pourquoi ça compte ici |
-| 0:09 → 0:15 | 2 · Classique vs Supabase | Les deux schémas, le tableau « construire vs recevoir », les limites. **Sondage 2** : « Qu’est-ce qui vous prend le plus de temps ? » |
-| 0:15 → 0:30 | 3 · Comment ça marche | Postgres, API auto, GRANT, Auth, **RLS** (avec le **quiz**, sondage 3), Storage, Realtime, Edge Functions |
-| 0:30 → 1:20 | 4 · Live | 8 étapes, de zéro à en ligne : voir [`demo-script.md`](demo-script.md) |
+| 0:00 → 0:03 | Ouverture | Le lien de la session dans le chat Meet, l’écran de la session partagé. **Sondage 1** |
+| 0:03 → 0:07 | 1 · Backend-as-a-Service | La cuisine du restaurant, les 6 choses d’un backend, louer au lieu de construire |
+| 0:07 → 0:11 | 2 · Classique vs Supabase | Les deux schémas, « vous écrivez les tables, Supabase écrit l’API ». **Sondage 2** |
+| 0:11 → 0:14 | 3 · Rien de nouveau à tester | PostgreSQL, PostgREST, GoTrue, S3, Elixir, Deno : des briques éprouvées |
+| 0:14 → 0:16 | 4 · Open source | Code public, cloud / votre serveur / votre laptop, on part quand on veut |
+| 0:16 → 0:27 | 5 · Comment ça marche | Postgres, **Studio**, **démo `books` + Postman** (5 min), Auth, RLS, Storage, Realtime, Edge Functions |
+| 0:27 → 0:30 | 6 · Sécurité | Supabase gère les serveurs, chiffrement, la rumeur « l’IA a cassé RSA », le post-quantique |
+| 0:30 → 0:33 | 7 · L’IA et votre base | MCP Supabase, MCP Postgres. **Sondage 3** |
+| 0:33 → 0:35 | Récap | Six modules autour de Postgres |
+| 0:35 → 1:20 | 8 · Live | 8 étapes, de zéro à en ligne : voir [`demo-script.md`](demo-script.md) |
 | 1:20 → 1:28 | Questions | Les plus votées dans l’app, marquées « Répondu » en direct |
-| 1:28 → 1:30 | Fin | **Sondage 4** : « Vous essayez Supabase cette semaine ? », ressources, QR du dépôt |
+| 1:28 → 1:30 | Fin | Liens dans le chat. **Sondage 4** |
 
-Théorie : 30 min · live : 50 min · questions : 10 min.
+Théorie : 35 min (dont 5 min de démo Studio + Postman) · live : 45 min · questions : 10 min.
 
-## Faire participer la salle
+## Faire participer en ligne
 
-1. **Ils utilisent le produit dès la 1re minute.** Les questions du talk passent par l’app qu’ils verront construire.
-2. **4 sondages** aux transitions, lancés depuis votre téléphone (préparez les textes dans vos notes pour les coller).
-3. **Le quiz RLS** : « Aïcha lance `delete from questions`, combien disparaissent ? » La moitié de la salle se trompe : parfait pour expliquer.
-4. **L’attaque en direct** (étape 04) : `hack.sh` efface tout, puis 6 lignes de SQL, et il n’efface plus rien.
-5. **Toutes les langues** : invitez à poser les questions en arabe, en hassaniya, en français. Le texte arabe s’affiche de droite à gauche tout seul.
-6. **La révélation finale** : le QR code de l’app déployée en direct, et leurs questions qui arrivent.
-7. En option, un petit cadeau pour l’auteur de la question la plus votée.
+1. **Un seul lien dans le chat** : <https://supabase-live-qa.vercel.app/s/WCECUV>. Ordinateur ou téléphone, chacun ouvre, pose ses questions et vote.
+2. **4 sondages**, lancés depuis votre téléphone de speaker (textes à coller ci-dessous).
+3. **Le chat Meet** pour les réactions rapides : « écrivez combien de ces 6 choses vous avez déjà codées ».
+4. **La démo Studio + Postman** : une table créée, et son API répond tout de suite. C’est le moment qui fait comprendre Supabase.
+5. **L’attaque en direct** (étape 04) : `hack.sh` efface tout, puis quelques lignes de SQL, et il n’efface plus rien.
+6. **Toutes les langues** : questions en arabe, en hassaniya, en français. L’arabe s’affiche de droite à gauche tout seul.
+7. **La fin du live** : le lien de l’app déployée en direct, et leurs questions qui arrivent.
+
+## Les 4 sondages (à copier-coller)
+
+1. **Avez-vous déjà construit un backend ?** · Jamais / Un peu / Oui, souvent
+2. **Qu’est-ce qui vous prend le plus de temps ?** · La connexion / Les permissions / L’API / Le déploiement
+3. **Vous utilisez déjà l’IA pour coder ?** · Oui, tous les jours / Parfois / Pas encore
+4. **Vous essayez Supabase cette semaine ?** · Oui / Peut-être / Pas encore
+
+## Les messages du chat (à préparer)
+
+Au début :
+
+```text
+Participez ici, posez vos questions et votez : https://supabase-live-qa.vercel.app/s/WCECUV
+```
+
+À l’étape 08 : le lien de la preview Vercel, suivi de `/s/WCECUV` (voir le script).
+
+À la fin :
+
+```text
+L'app : https://supabase-live-qa.vercel.app
+Le code, les slides et la collection Postman : https://github.com/dedahiahmed/supabase-live-qa
+```
+
+---
 
 ## Les risques et les plans B
 
 | Risque | Prévention | Si ça arrive |
 | --- | --- | --- |
-| Pas d’internet sur scène | Le live est 100 % local (Docker, images déjà téléchargées, pas de Google Fonts, QR généré par l’app). PDF des slides en local. | Le public utilise la 4G. Si la prod ne répond pas : sondages à main levée, questions à l’oral, l’étape 08 expliquée sur sa slide. |
-| Toute la salle derrière la même IP (Wi-Fi) | Connexions anonymes : la limite par défaut est **30 par heure et par IP**. Montez-la à 1000 la veille. La connexion se fait dans le navigateur, jamais depuis le serveur. | Dashboard → Authentication → Rate Limits : 1 minute. |
-| Le lien magique du speaker | L’email intégré de Supabase n’envoie qu’aux membres de l’organisation, 2 emails par heure. Le public utilise la connexion anonyme. | Connectez-vous le matin et gardez la session. |
-| Les limites du Realtime (plan gratuit) | **200 connexions, 100 messages/seconde.** Chaque changement part vers chaque téléphone. Un vote = 1 événement (le compteur est sur la question) ; seul l’écran écoute chaque vote de sondage. | Les clients se reconnectent seuls. Au-delà d’environ 100 personnes : plan Pro pour le mois de l’événement (25 $). |
+| Votre internet coupe (Meet tombe) | Câble Ethernet si possible ; partage de connexion du téléphone prêt ; un co-organisateur a le PDF des slides. | Reconnectez-vous par le téléphone ; le co-organisateur partage le PDF en attendant. |
+| Le partage d’écran est flou | Polices déjà grandes ; partagez **une fenêtre** (pas tout l’écran) ; navigateur à 125 %, VS Code zoomé. | Demandez dans le chat « vous lisez bien ? » après le 1er partage. |
+| Les notes du speaker visibles | Vue présentateur (`p`) sur votre écran, et ne partagez **que** la fenêtre des slides. | Arrêtez le partage, repartagez la bonne fenêtre. |
+| Les limites du Realtime (plan gratuit) | **200 connexions, 100 messages/seconde.** Seul l’écran de la session écoute chaque vote de sondage. | Au-delà d’environ 100 participants : plan Pro pour le mois (25 $). |
+| La connexion anonyme bloquée | Limite déjà montée à 1000 par heure. | — |
 | Une erreur pendant le live | On ne tape que les lignes clés ; le reste vient des tags. 3 répétitions chronométrées. | `scripts/demo.sh <étape>` : de retour en 30 secondes. |
 | Le push du live casse la prod | Le live pousse sur la branche `live` (preview Vercel), jamais sur `main`. | La prod reste sur le code répété. |
-| Manque de temps | Règles de temps (0:55, 1:07, 1:13) ; l’étape 06 peut sauter ; l’étape 07 peut être expliquée sans être tapée. | `scripts/demo.sh` saute à l’étape suivante. |
-| Le laptop lâche | PDF sur clé USB et téléphone, dépôt sur GitHub, vidéo de la répétition. | Lire la vidéo, commenter en direct. |
+| Manque de temps | Règles de temps (0:56, 1:06, 1:12) ; l’étape 06 peut sauter ; la démo MCP est optionnelle. | `scripts/demo.sh` saute à l’étape suivante. |
 | Questions impolies ou spam | L’Edge Function filtre ; le speaker supprime en un tap. | Supprimer depuis le téléphone. |
 
 ---
@@ -65,38 +99,30 @@ Théorie : 30 min · live : 50 min · questions : 10 min.
 
 ### J-7
 
-- [ ] Répétition 1 complète, chronométrée, **enregistrée en vidéo** (QuickTime → nouvel enregistrement d’écran) : c’est la vidéo de secours.
-- [ ] Nombre de participants attendu : au-delà d’environ 100, passer le projet en Pro pour le mois.
-- [ ] Projet Vercel connecté au dépôt GitHub. Settings → Deployment Protection : **désactiver la protection des previews**, sinon le public ne peut pas ouvrir l’URL de l’étape 08.
-- [ ] Supabase cloud : anonyme activé, limite anonyme à 1000/h, Site URL et Redirect URLs de Vercel.
+- [ ] Répétition 1 complète, chronométrée, **enregistrée en vidéo** (la vidéo de secours).
+- [ ] Nombre d’inscrits : au-delà d’environ 100, passer le projet en Pro pour le mois.
+- [ ] Vercel → Settings → Deployment Protection : **désactiver la protection des previews** (sinon le lien de l’étape 08 demande un compte Vercel).
+- [ ] Postman : importer `postman/live-qa.postman_collection.json` et `postman/local.postman_environment.json`.
+- [ ] Optionnel : brancher votre assistant IA sur le MCP local (`http://127.0.0.1:54321/mcp`) et répéter la démo IA.
 
 ### La veille
 
-- [ ] Répétitions 2 et 3.
-- [ ] Docker : `npx supabase start` fonctionne ; l’Edge Function a tourné une fois (son cache sert hors ligne). Pas de `supabase stop --no-backup` après.
-- [ ] Exporter les slides (`slides.pdf`, `slides.html`), copier le PDF sur une clé USB et sur le téléphone.
+- [ ] Répétitions 2 et 3, dont une **par Google Meet** avec un ami (lisibilité du partage).
+- [ ] Docker : `npx supabase start` fonctionne ; l’Edge Function a tourné une fois.
 - [ ] Une photo `~/Desktop/avatar.jpg` pour l’étape 06.
-- [ ] Laptop et téléphone chargés, adaptateur HDMI/USB-C, rallonge.
+- [ ] Laptop branché, téléphone chargé, partage de connexion prêt.
 
-### Le matin
+### Le jour même, 1 heure avant
 
-- [ ] Prod : se connecter sur `/speaker` (lien magique), créer la session du jour, noter le **CODE**.
-- [ ] Tester la prod avec deux téléphones (un en 4G, un sur le Wi-Fi de la salle) : poser une question, voter, sondage.
-- [ ] Scène : `scripts/demo.sh 01` dans `qa-stage`, puis T2 `npx supabase functions serve`, T3 `npm run dev`.
+- [ ] Prod : connecté comme speaker sur votre téléphone, salle WCECUV ouverte.
+- [ ] Tester la prod depuis un autre téléphone : poser une question, voter. Puis la supprimer.
+- [ ] Scène : dans `qa-stage`, `scripts/demo.sh 01`, puis T2 `npx supabase functions serve`, T3 `npm run dev`.
+- [ ] Vérifier que la table `books` n’existe pas encore dans Studio local (on la crée en direct).
 - [ ] `npx supabase link` fait dans `qa-stage` (pour l’étape 08).
 
-### 30 minutes avant
+### 15 minutes avant
 
 - [ ] Mode « Ne pas déranger », fermer WhatsApp, Slack, mails.
-- [ ] Projecteur branché : vérifier l’écran `/screen` (lisible au fond de la salle ? QR scannable ?).
-- [ ] VS Code zoomé, terminaux en police 20, navigateur à 125 %.
-- [ ] Les onglets dans l’ordre (voir le début du script de démo).
-- [ ] Téléphone : salle de prod ouverte en speaker, textes des 4 sondages prêts à coller.
+- [ ] Meet : micro testé, caméra, partage de la fenêtre des slides essayé.
+- [ ] Les onglets dans l’ordre (voir le début du script de démo), messages du chat prêts.
 - [ ] De l’eau.
-
-## Les 4 sondages (à copier-coller)
-
-1. **Avez-vous déjà construit un backend ?** · Jamais / Un peu / Oui, souvent
-2. **Qu’est-ce qui vous prend le plus de temps ?** · La connexion / Les permissions / L’API / Le déploiement
-3. **Aïcha lance « delete from questions ». Combien disparaissent ?** · Toutes / Seulement les siennes / Aucune
-4. **Vous essayez Supabase cette semaine ?** · Oui ! / Peut-être / Pas encore

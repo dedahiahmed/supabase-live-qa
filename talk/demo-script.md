@@ -1,12 +1,17 @@
-# Script de la démo live (50 minutes)
+# Script des démos
 
-De 0:30 à 1:20. Pour chaque étape : ce que vous tapez, ce que vous dites, ce que la salle doit voir, et quoi faire si ça casse.
+Deux moments de démo :
 
-Règle d’or : **ne tapez que les lignes « ⌨️ »**. Le reste arrive avec `scripts/demo.sh <étape>`, qui saute au tag git et remet la base au bon état. Vous montrez le fichier et vous l’expliquez.
+1. **Studio + Postman** (0:18 → 0:23), pendant la théorie : une table, et son API existe déjà.
+2. **Le live** (0:35 → 1:20) : l’app construite en 8 étapes, de zéro jusqu’en ligne.
+
+Pour chaque étape : **Taper** (les seules lignes à taper), **Dire**, **Résultat** (ce que le public doit voir), **Si ça casse**.
+
+Règle d’or : ne tapez que les lignes « Taper ». Le reste arrive avec `scripts/demo.sh <étape>`, qui saute au tag git et remet la base au bon état. Vous montrez le fichier et vous l’expliquez.
 
 ---
 
-## L’installation sur scène
+## L’installation
 
 **Le dossier de scène.** Une copie à part, pour que `main` (et ce dossier `talk/`) ne bougent jamais :
 
@@ -17,7 +22,7 @@ cd ../qa-stage && npm install && cp ../supabase-live-qa/.env.local .
 npx supabase link --project-ref tmwtzrvsafritjaxbevn   # pour l'étape 08
 ```
 
-**VS Code** ouvert sur `qa-stage`, zoom `Cmd +` deux fois, thème sombre, barre latérale fermée. Trois terminaux intégrés, police 20 :
+**VS Code** ouvert sur `qa-stage`, zoom `Cmd +` deux fois, thème sombre. Trois terminaux intégrés, police 20 :
 
 | Terminal | Commande | Rôle |
 | --- | --- | --- |
@@ -25,147 +30,135 @@ npx supabase link --project-ref tmwtzrvsafritjaxbevn   # pour l'étape 08
 | T2 « functions » | `npx supabase functions serve` | Les Edge Functions, **à laisser tourner tout le talk** |
 | T3 « app » | `npm run dev` | L’app sur <http://localhost:3000> |
 
-**Navigateur (fenêtre projetée), dans cet ordre :**
+**Chrome, dans cet ordre** (partagez la fenêtre Chrome dans Meet, pas tout l’écran) :
 
-1. Slides (`talk/slides.html`, touche `p` pour la vue présentateur)
-2. **Prod** · écran : `https://supabase-live-qa.vercel.app/s/<CODE>/screen`
-3. Local · téléphone : <http://localhost:3000/s/SUPA26> (DevTools → mode appareil iPhone)
-4. Local · écran : <http://localhost:3000/s/SUPA26/screen>
-5. Local · speaker (fenêtre normale, pas privée) : <http://localhost:3000/speaker>
-6. Studio : <http://127.0.0.1:54323>
+1. Slides : <https://supabase-live-qa.vercel.app/slides> (vue présentateur `p` sur votre écran)
+2. Prod · écran de la session : `https://supabase-live-qa.vercel.app/s/WCECUV/screen`
+3. Studio local : <http://127.0.0.1:54323>
+4. Local · téléphone : <http://localhost:3000/s/SUPA26> (DevTools → mode appareil iPhone)
+5. Local · écran : <http://localhost:3000/s/SUPA26/screen>
+6. Local · speaker : <http://localhost:3000/speaker>
 7. Mailpit (boîte mail locale) : <http://127.0.0.1:54324>
 
-**Votre téléphone :** connecté comme speaker sur la prod (`/speaker`, lien magique fait le matin), ouvert sur la salle `/s/<CODE>`. C’est de là que vous lancez les sondages et marquez les questions « Répondu ».
+**Postman** ouvert, collection « Live Q&A · Supabase » et environnement « Live Q&A · Local » sélectionné.
+
+**Votre téléphone** : connecté comme speaker sur la prod, salle `/s/WCECUV` ouverte. C’est de là que vous lancez les sondages et marquez les questions « Répondu ».
 
 **Après chaque `scripts/demo.sh`, rechargez les onglets locaux** (la base vient d’être recréée).
 
 ---
 
-## 01 · Setup · 0:30 → 0:35 (5 min)
+## Démo Studio + Postman · 0:18 → 0:23 (5 min)
 
-`scripts/demo.sh 01` a été lancé avant le talk.
+État : `qa-stage` sur le tag 01 (la base locale est vide).
 
-🗣️ « Je pars d’un projet Next.js vide. Je vous montre les commandes, mais je les ai lancées avant, pour ne pas dépendre du Wi-Fi. »
+**1. Studio (onglet 3) → SQL Editor → New query.** Coller le contenu de `postman/books.sql` :
 
-Montrer, sans les lancer (slide 29 ou terminal) :
+```sql
+create table books (
+  id bigint generated always as identity primary key,
+  title text not null,
+  description text
+);
 
-```bash
-npx create-next-app@latest supabase-live-qa
-npm install @supabase/supabase-js @supabase/ssr
-npx supabase init
+grant select, insert, update, delete on books to anon, authenticated;
 ```
 
-⌨️ T1 :
+**Taper** : `Run`.
+**Dire** : « Une table de livres : un titre, une description. Et une ligne pour l’ouvrir à l’API. »
 
-```bash
-npx supabase status
-```
+**2. Table Editor → `books` → Insert → Insert row.** Ajouter deux livres : « Le Petit Prince » et « ألف ليلة وليلة ».
+**Dire** : « Comme dans un tableur. »
 
-✅ La liste des services : API, base, Studio, Mailpit, les clés.
-🗣️ « Tout Supabase tourne sur ce laptop, dans Docker, sans internet : Postgres, l’Auth, le Storage, le Realtime, les Edge Functions. »
+**3. Postman → dossier « 1 · Ma nouvelle table (books) » → « Lire tous les livres » → Send.**
+**Résultat** : le JSON avec les deux livres.
+**Dire** : « Je n’ai écrit aucune ligne d’API. La table existe, donc l’API existe. »
 
-Montrer 3 fichiers, 20 secondes chacun :
+**4. « Ajouter un livre » → Send** (le corps contient « Le Petit Prince » ; changez le titre si vous voulez). Retour dans Studio, bouton de rafraîchissement.
+**Résultat** : le nouveau livre apparaît dans le tableau.
 
-- `.env.local` : l’URL et la clé **publique** (« elle finira dans le navigateur, retenez ça »).
-- `lib/supabase/client.ts` : le client du navigateur, 5 lignes.
-- `proxy.ts` : copié de la doc, il rafraîchit la session à chaque requête.
+**5. Montrer le badge rouge « RLS disabled » sur `books`.**
+**Dire** : « Ce badge rouge veut dire : cette table n’a pas encore de règles. On verra comment la protéger pendant le live. »
 
-Onglet Studio : aucune table. Onglet local : la page d’accueil.
-
-🛟 `status` échoue → `npx supabase start` (30 s, les images sont déjà là). Docker mort → montrez les slides des étapes et la prod.
+**Si ça casse** : 404 dans Postman → vérifier la variable `table` (= `books`) et l’environnement « Local ». `permission denied` → la ligne `grant` n’a pas été lancée.
 
 ---
 
-## 02 · Database · 0:35 → 0:42 (7 min)
+## 01 · Setup · 0:35 → 0:38 (3 min)
 
-⌨️ T1 : `scripts/demo.sh 02`
+Déjà sur le tag 01.
 
-Montrer `supabase/migrations/…_create_tables.sql` :
+**Dire** : « Je pars d’un projet Next.js vide. Je vous montre les commandes, je les ai lancées avant. »
 
-- la table `questions` : « des contraintes `check` : la base refuse une question vide, même si le frontend a un bug » ;
-- les 2 lignes `grant` en bas : « une table est privée tant qu’on ne la partage pas ».
+Montrer, sans les lancer (slide 44) : `npx create-next-app`, `npx supabase init`.
 
-Puis `…_private_by_default.sql`, 10 secondes : « le même réglage que les nouveaux projets cloud, pour que le local se comporte comme la prod ».
+**Taper** (T1) : `npx supabase status`
 
-⌨️ T1, l’API sans écrire d’API :
+**Résultat** : la liste des services : API, base, Studio, Mailpit, les clés.
+**Dire** : « Tout Supabase tourne sur ce laptop, dans Docker. »
 
-```bash
-source .env.local; URL=$NEXT_PUBLIC_SUPABASE_URL; KEY=$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-curl "$URL/rest/v1/questions?select=body,votes_count&order=votes_count.desc" -H "apikey: $KEY"
-```
+Montrer `.env.local` (« l’URL et la clé publique ») et `lib/supabase/client.ts` (5 lignes).
 
-✅ Le JSON des questions (français et arabe).
-🗣️ « Zéro ligne d’API. PostgREST a lu la table et a créé la route. »
-
-⌨️ Essayer de tout effacer :
-
-```bash
-curl -X DELETE "$URL/rest/v1/questions?id=gt.0" -H "apikey: $KEY"
-```
-
-✅ `permission denied for table questions`.
-🗣️ « Première couche de sécurité : GRANT. Le visiteur peut lire et poser une question, rien d’autre. »
-
-Montrer ensuite :
-
-- Studio → Table editor → `questions` : les données de démo.
-- `npm run db:types` puis `lib/database.types.ts` : « les types TypeScript sortent de la base ». Dans `lib/use-questions.ts`, taper `.from("` montre l’autocomplétion des tables.
-- Onglet local téléphone : la liste ; poser une question, elle apparaît. Onglet écran : le QR code et le top 5.
-
-🛟 Quoi qu’il arrive : `scripts/demo.sh 02` et rechargez.
+**Si ça casse** : `npx supabase start` (30 s, les images sont déjà là).
 
 ---
 
-## 03 · Auth · 0:42 → 0:48 (6 min)
+## 02 · Database · 0:38 → 0:43 (5 min)
 
-⌨️ T1 : `scripts/demo.sh 03`
+**Taper** (T1) : `scripts/demo.sh 02`
 
-Montrer `supabase/migrations/…_auth_profiles_votes.sql`, en 4 points :
+Montrer `supabase/migrations/…_create_tables.sql` : la table `questions` et ses contraintes (« la base refuse une question vide, même si l’app a un bug »), puis les lignes `grant`.
 
-1. `profiles` + le trigger `on_auth_user_created` : « chaque nouvel utilisateur reçoit un profil, automatiquement ».
-2. `author_id … default auth.uid()` : « l’auteur est rempli par la base, avec l’identité du jeton. L’utilisateur ne peut pas le choisir : il n’a pas de GRANT sur cette colonne. »
+Postman → dossier « 2 · Lire l’app » → « Les questions, avec leur auteur » ne marche pas encore (pas d’auteurs à cette étape) : utilisez plutôt Studio → Table Editor → `questions`.
+
+**Taper** (T1) : `npm run db:types`
+**Dire** : « Les types TypeScript sortent de la base : l’éditeur connaît mes tables. »
+
+**Résultat** : onglet local téléphone (rechargé) : la liste des questions ; poser une question, elle apparaît.
+
+**Si ça casse** : `scripts/demo.sh 02` et rechargez.
+
+---
+
+## 03 · Auth · 0:43 → 0:49 (6 min)
+
+**Taper** (T1) : `scripts/demo.sh 03`
+
+Montrer `…_auth_profiles_votes.sql`, en 3 points :
+
+1. Le trigger qui crée un profil pour chaque nouvel utilisateur.
+2. `author_id … default auth.uid()` : « l’auteur est rempli par la base. L’app ne peut pas tricher. »
 3. `primary key (question_id, user_id)` : « un seul vote par personne, garanti par la base ».
-4. Les triggers qui comptent les votes.
 
-Montrer `lib/use-user.ts` : `getUser()`, sinon `signInAnonymously()`.
+Montrer `lib/use-user.ts` : `signInAnonymously()`.
 
-✅ Onglet téléphone (rechargé) : « Anonyme », votez ▲, répondez au sondage. Studio → Authentication → Users : l’utilisateur anonyme apparaît.
+**Résultat** : onglet téléphone (rechargé) : « Anonyme », voter, répondre au sondage. Studio → Authentication → Users : l’utilisateur anonyme apparaît.
 
-Le lien magique, onglet speaker :
+Le lien magique, onglet speaker : `speaker@example.com` → « Recevoir le lien magique » → onglet Mailpit → cliquer le lien → « Mes sessions » → SUPA26 → « Salle » : « vous êtes le speaker ».
 
-1. Saisir `speaker@example.com` → « Recevoir le lien magique ».
-2. Onglet Mailpit : l’email est là → cliquer le lien.
-3. ✅ « Mes sessions » → SUPA26 → « Salle » : « vous êtes le speaker », avec les boutons Répondu ✓ / Supprimer et « + Nouveau sondage ».
+**Dire** : « Tout marche… trop bien. Rien ne protège encore les lignes. »
 
-Montrer `app/auth/callback/route.ts` : le code du lien est échangé contre une session, côté serveur.
-
-🗣️ « Tout marche… trop bien. Les boutons sont cachés aux autres, mais l’API, elle, n’a rien de caché. Personne ne protège encore les lignes. »
-
-🛟 Pas d’email dans Mailpit → vérifier l’adresse ; sinon `scripts/demo.sh 03` et recommencer.
+**Si ça casse** : pas d’email dans Mailpit → `scripts/demo.sh 03` et recommencer.
 
 ---
 
-## 04 · RLS · 0:48 → 0:55 (7 min) · le moment fort
+## 04 · RLS · 0:49 → 0:56 (7 min) · le moment fort
 
 On reste sur le tag 03.
 
-⌨️ T1 :
+**Taper** (T1) : `scripts/hack.sh`
 
-```bash
-scripts/hack.sh
-```
+**Résultat** : `=> 5 questions deleted.` Rechargez l’onglet téléphone : plus rien.
+**Dire** : « Un visiteur. La clé publique. Deux requêtes. Toutes les questions ont disparu. » (3 secondes de silence)
 
-✅ `=> 5 questions deleted.` Rechargez l’onglet téléphone : plus rien.
-🗣️ « Un visiteur. La clé publique. Deux requêtes. Toutes les questions de toutes les sessions ont disparu. » *(laisser 3 secondes de silence)*
-
-⌨️ On répare, en vrai, à la main :
+**Taper** (T1) :
 
 ```bash
 npx supabase db reset
 npx supabase migration new rls_live
 ```
 
-Ouvrir le fichier créé dans `supabase/migrations/` et taper :
+Ouvrir le fichier créé dans `supabase/migrations/` et **taper** :
 
 ```sql
 alter table questions enable row level security;
@@ -179,109 +172,79 @@ create policy "Authors delete their questions"
   using (author_id = (select auth.uid()));
 ```
 
-⌨️ T1 :
+**Taper** (T1) :
 
 ```bash
 npx supabase db reset
 scripts/hack.sh
 ```
 
-✅ `=> 0 questions deleted.` *(applaudissements, en général)*
-🗣️ « Même clé, même requête. Mais maintenant Postgres ajoute la règle à chaque requête : l’attaquant ne voit que ses lignes à lui, et il n’en a aucune. »
+**Résultat** : `=> 0 questions deleted.`
+**Dire** : « Même clé, même requête. Mais Postgres ajoute la règle à chaque fois : l’attaquant ne voit que ses lignes, et il n’en a aucune. »
 
-⌨️ T1, la version complète :
+**Taper** (T1) : `scripts/demo.sh 04` (votre fichier va dans `git stash`, la version complète arrive), puis `npm run db:test`.
 
-```bash
-scripts/demo.sh 04
-```
+**Résultat** : `All tests successful`.
+**Dire** : « Les règles de sécurité sont testées, comme du code. »
 
-(Votre fichier tapé est rangé dans `git stash`, la version complète arrive.)
-
-Montrer `…_row_level_security.sql` en 30 secondes : chaque table a sa règle ; seuls les vrais comptes (non anonymes, `is_anonymous`) créent une session ; seul le speaker modère et lance les sondages.
-
-⌨️ T1 :
-
-```bash
-npm run db:test
-```
-
-✅ `All tests successful`.
-🗣️ « Les règles de sécurité sont testées, comme du code. »
-
-🛟 Le hack affiche encore 5 → la migration n’a pas été appliquée : `npx supabase db reset`. Rien ne marche → `scripts/demo.sh 04`, puis `scripts/hack.sh` pour montrer le 0.
+**Si ça casse** : le hack affiche encore 5 → `npx supabase db reset`. Rien ne marche → `scripts/demo.sh 04` puis `scripts/hack.sh`.
 
 ---
 
-## 05 · Realtime · 0:55 → 1:02 (7 min)
+## 05 · Realtime · 0:56 → 1:02 (6 min)
 
-⏰ À 0:55, commencez cette étape quoi qu’il arrive.
+À 0:56, commencez cette étape quoi qu’il arrive.
 
-⌨️ T1 : `scripts/demo.sh 05`, puis rechargez les onglets.
+**Taper** (T1) : `scripts/demo.sh 05`, puis rechargez les onglets.
 
-Montrer `…_realtime.sql` : une ligne, `alter publication … add table`. 🗣️ « La RLS s’applique aussi au temps réel : chacun ne reçoit que ce qu’il a le droit de lire. »
+Montrer `…_realtime.sql` (une ligne) et, dans `lib/use-questions.ts`, le bloc « Realtime ».
 
-Montrer `lib/use-questions.ts`, le bloc « Realtime » : trois cas, INSERT (on va chercher le nom de l’auteur), UPDATE (on remplace la ligne), DELETE (on l’enlève).
+Mettre **côte à côte** l’onglet téléphone et l’onglet écran, puis :
 
-Mettre **côte à côte** l’onglet téléphone et l’onglet écran (deux fenêtres). Puis :
+1. Téléphone : voter pour « ما الفرق بين Supabase و Firebase؟ ». **Résultat** : le compteur de l’écran passe de 2 à 3.
+2. Onglet speaker : « Répondu ✓ » sur la 1re question. **Résultat** : elle quitte l’écran.
+3. Téléphone : poser une question. **Résultat** : elle arrive à l’écran.
+4. Speaker : « + Nouveau sondage » (« Le temps réel, ça marche ? » / Oui / Non). **Résultat** : il apparaît sur le téléphone ; le téléphone vote, la barre de l’écran bouge.
 
-1. Téléphone : votez ▲ pour « ما الفرق بين Supabase و Firebase؟ ». ✅ Le compteur de l’écran passe de 2 à 3, sans recharger.
-2. Onglet speaker (salle SUPA26) : « Répondu ✓ » sur la 1re question. ✅ Elle quitte l’écran en direct.
-3. Téléphone : posez une question. ✅ Elle arrive en 5e position à l’écran.
-4. Speaker : « + Nouveau sondage », par exemple « Le temps réel, ça marche ? » / Oui / Non. ✅ Le sondage apparaît sur le téléphone sans recharger ; le téléphone vote, la barre de l’écran bouge.
-
-Montrer dans `app/s/[code]/screen/page.tsx` le commentaire de `LivePoll` : « seul l’écran écoute chaque vote : un vote = un message, pas un par téléphone. Le plan gratuit, c’est 100 messages par seconde. »
-
-🛟 Rien ne bouge → rechargez les deux onglets (le jeton a changé après le reset).
+**Si ça casse** : rechargez les deux onglets.
 
 ---
 
-## 06 · Storage · 1:02 → 1:07 (5 min) · à sauter si en retard
+## 06 · Storage · 1:02 → 1:06 (4 min) · à sauter si en retard
 
-⏰ À 1:07, si l’étape 07 n’a pas commencé, sautez celle-ci : `scripts/demo.sh 07`.
+À 1:06, si l’étape 07 n’a pas commencé, sautez celle-ci : `scripts/demo.sh 07`.
 
-⌨️ T1 : `scripts/demo.sh 06`, puis rechargez.
+**Taper** (T1) : `scripts/demo.sh 06`, puis rechargez.
 
-Montrer `…_storage_avatars.sql` : le bucket (images, 1 Mo max), la règle « mon dossier » (`storage.foldername(name)[1] = auth.uid()`), et le `check` sur `avatar_path`.
+Montrer `…_storage_avatars.sql` (le bucket et la règle « mon dossier ») et `components/profile-bar.tsx` (`upload()`).
 
-Montrer `components/profile-bar.tsx`, `uploadPhoto` : `upload()` dans `avatars/<user id>/…`, puis on enregistre le chemin. Et `lib/resize-image.ts` : « la photo du téléphone fait 4 Mo ; on l’envoie en 256 px, environ 10 Ko. Important sur le Wi-Fi d’une salle. »
-
-✅ Téléphone : « + Ajouter une photo » → choisir `~/Desktop/avatar.jpg` (préparé) → la photo apparaît. Studio → Storage → `avatars` : le fichier, dans le dossier de l’utilisateur.
-
-🛟 Le sélecteur de fichier ne s’ouvre pas en mode appareil → passez en vue normale et réessayez.
+**Résultat** : téléphone : « + Ajouter une photo » → `~/Desktop/avatar.jpg` → la photo apparaît. Studio → Storage → `avatars` : le fichier.
 
 ---
 
-## 07 · Edge Function · 1:07 → 1:13 (6 min)
+## 07 · Edge Function · 1:06 → 1:12 (6 min)
 
-⌨️ T1 : `scripts/demo.sh 07`, puis rechargez.
+**Taper** (T1) : `scripts/demo.sh 07`, puis rechargez.
 
-Montrer `supabase/functions/ask/index.ts`, de haut en bas :
+Montrer `supabase/functions/ask/index.ts` : les 3 contrôles (longueur, politesse, 20 secondes), puis la migration `revoke insert`.
 
-- `withSupabase({ auth: "user" })` : « seuls les utilisateurs connectés peuvent l’appeler » ;
-- les 3 contrôles : longueur, politesse (mots entiers, en français, arabe, anglais), anti-spam (20 secondes) ;
-- `ctx.supabaseAdmin` : « la clé secrète, côté serveur ; elle ne quitte jamais Supabase ».
+**Résultat** sur le téléphone :
 
-Montrer `…_ask_through_edge_function.sql` : `revoke insert`. 🗣️ « Les utilisateurs ne peuvent plus écrire de question eux-mêmes. La fonction est la seule porte d’entrée. »
-
-Montrer `components/ask-form.tsx` : `supabase.functions.invoke("ask", …)`.
-
-✅ Téléphone :
-
-1. « Tu es un idiot » → « Merci de rester poli 🙏 »
-2. Une vraie question → enregistrée, elle apparaît.
+1. « Tu es un idiot » → « Merci de rester poli »
+2. Une vraie question → enregistrée.
 3. Une autre tout de suite → « Attendez 20 s avant la prochaine question. »
 
-Le terminal T2 montre les appels de la fonction.
+Bonus Postman : dossier « 5 · La sécurité dit non » → « Poser une question sans la fonction » → **403**.
 
-🛟 `Function not found` → T2 : `npx supabase functions serve`.
+**Si ça casse** : `Function not found` → T2 : `npx supabase functions serve`.
 
 ---
 
-## 08 · Deploy · 1:13 → 1:20 (7 min)
+## 08 · Deploy · 1:12 → 1:20 (8 min)
 
-⏰ À 1:13, commencez cette étape quoi qu’il arrive.
+À 1:12, commencez cette étape quoi qu’il arrive.
 
-⌨️ T1 :
+**Taper** (T1) :
 
 ```bash
 scripts/demo.sh 08
@@ -290,17 +253,21 @@ npx supabase functions deploy ask
 git push origin HEAD:live --force
 ```
 
-✅ `db push` répond que la base distante est à jour. 🗣️ « Je l’ai appliqué ce matin ; sur un projet neuf, cette commande crée toutes les tables, les règles et le bucket. »
-✅ `functions deploy` : la fonction est déployée.
-✅ Le dashboard Vercel construit la branche `live` (environ 1 minute).
+**Résultat** : `db push` répond que la base distante est à jour (« je l’ai appliqué avant ; sur un projet neuf, cette commande crée tout »). Vercel construit la branche `live` (environ 1 minute).
 
-Pendant le build : montrer les 2 variables d’environnement dans Vercel (« les deux sont publiques ; la sécurité est dans la base »).
+Quand c’est prêt : Vercel → Deployments → la ligne `live` → Visit. **Coller dans le chat** : `<adresse de la preview>/s/WCECUV`.
+**Dire** : « À vous : c’est l’application que vous avez vue naître. »
+**Résultat** : les questions arrivent en direct.
 
-Quand c’est prêt : Vercel → *Deployments* → la ligne de la branche `live` → *Visit*, puis ajouter `/s/<CODE>/screen` à l’adresse → le QR code à l’écran.
-🗣️ « À vous. Scannez : c’est l’application que vous avez vue naître il y a 45 minutes. »
-✅ Les questions du public arrivent en direct.
+**Si ça casse** : le build traîne → collez le lien de la prod (même code) : « voici la version déployée ce matin ».
 
-🛟 Le build traîne ou échoue → ouvrez la prod (même code, déployé le matin) : « voici la version déployée ce matin, c’est exactement ce code ». Pas d’internet → slide 36, et l’URL de prod sur la slide des ressources.
+---
+
+## Démo IA (optionnelle, 1 min, à 0:32)
+
+Seulement si elle a été répétée. Dans votre assistant IA (Claude, Cursor, VS Code…), ajoutez le serveur MCP local : `http://127.0.0.1:54321/mcp`.
+Demandez : « Liste les tables de ma base » puis « Combien de livres dans la table books ? ».
+**Dire** : « Apprendre Supabase aujourd’hui, c’est aussi apprendre à travailler avec l’IA. »
 
 ---
 
@@ -308,10 +275,10 @@ Quand c’est prêt : Vercel → *Deployments* → la ligne de la branche `live`
 
 | Heure | Si vous n’êtes pas à… | Alors |
 | --- | --- | --- |
-| 0:55 | l’étape 05 | `scripts/demo.sh 05` et on continue |
-| 1:07 | l’étape 07 | sautez la 06 : `scripts/demo.sh 07` |
-| 1:13 | l’étape 08 | `scripts/demo.sh 08` |
-| 1:20 | les questions | arrêtez la démo, passez aux questions (la marge est de 5 min) |
+| 0:56 | l’étape 05 | `scripts/demo.sh 05` et on continue |
+| 1:06 | l’étape 07 | sautez la 06 : `scripts/demo.sh 07` |
+| 1:12 | l’étape 08 | `scripts/demo.sh 08` |
+| 1:20 | les questions | arrêtez la démo (la marge est de 5 min) |
 
 ## Si quelque chose casse
 
@@ -320,6 +287,5 @@ Quand c’est prêt : Vercel → *Deployments* → la ligne de la branche `live`
 | Une étape ne marche plus | `scripts/demo.sh <étape>` puis rechargez. 30 secondes. |
 | L’app locale affiche « Connexion impossible » | Rechargez la page (l’utilisateur a été effacé par le reset). |
 | `next dev` affiche une erreur bizarre | T3 : `Ctrl+C` puis `npm run dev`. |
-| Docker ou Supabase local ne répond plus | `npx supabase stop && npx supabase start` (≈ 30 s) ; sinon, continuez sur les slides des étapes. |
-| Plus d’internet | Le live est 100 % local jusqu’à l’étape 08. Sondages à main levée. |
-| Le laptop lâche | PDF des slides sur clé USB et téléphone, et la vidéo de la répétition. |
+| Supabase local ne répond plus | `npx supabase stop && npx supabase start` (environ 30 s). |
+| Meet coupe | Partage de connexion du téléphone ; le co-organisateur partage le PDF en attendant. |

@@ -1,0 +1,488 @@
+{
+  "info": {
+    "_postman_id": "9146a8de-419d-52a7-ad03-5fd3dd2250f4",
+    "name": "Live Q&A · Supabase",
+    "description": "Toutes les tables de l'app, appelées sans écrire une ligne d'API.\n\n1. Importez cette collection et un environnement (Local ou Production).\n2. Choisissez l'environnement en haut à droite.\n3. Lancez les requêtes dans l'ordre des dossiers.\n\nDossier 1 : créez une table dans Supabase Studio, mettez son nom dans la variable `table`, et son API existe déjà.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "apikey",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1 · Ma nouvelle table (books)",
+      "description": "Lancez postman/books.sql dans le SQL Editor de Supabase Studio. La table books existe : son API aussi. Aucune ligne d'API à écrire.",
+      "item": [
+        {
+          "name": "Lire tous les livres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/rest/v1/{{table}}?select=*"
+          }
+        },
+        {
+          "name": "Ajouter un livre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/{{table}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Le Petit Prince\",\n  \"description\": \"Un conte d'Antoine de Saint-Exupéry\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Chercher un livre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/rest/v1/{{table}}?select=*&title=eq.Le Petit Prince"
+          }
+        },
+        {
+          "name": "Modifier un livre",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/{{table}}?title=eq.Le Petit Prince",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"L'un des livres les plus traduits au monde\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Supprimer un livre",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/{{table}}?title=eq.Le Petit Prince"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Lire l'app (sans compte)",
+      "item": [
+        {
+          "name": "Les sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/rest/v1/sessions?select=code,title"
+          }
+        },
+        {
+          "name": "Trouver ma session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/rest/v1/sessions?code=eq.{{sessionCode}}&select=id,title"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Session trouvée', () => pm.expect(pm.response.json()).to.have.length(1));",
+                  "pm.environment.set('sessionId', pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Les questions, avec leur auteur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/rest/v1/questions?session_id=eq.{{sessionId}}&select=id,body,votes_count,status,author:profiles!author_id(display_name)&order=votes_count.desc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.json().length) pm.environment.set('questionId', pm.response.json()[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Les sondages, avec leurs réponses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/rest/v1/polls?session_id=eq.{{sessionId}}&select=question,is_open,options:poll_options(label,votes_count)&order=id.desc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · Se connecter",
+      "item": [
+        {
+          "name": "Connexion speaker (mot de passe)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/v1/token?grant_type=password",
+            "description": "Pour le compte créé dans Authentication → Users.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{speakerEmail}}\",\n  \"password\": \"{{speakerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('token', pm.response.json().access_token);",
+                  "pm.environment.set('userId', pm.response.json().user.id);",
+                  "pm.test('Connecté', () => pm.expect(pm.environment.get('token')).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connexion anonyme",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/v1/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('token', pm.response.json().access_token);",
+                  "pm.environment.set('userId', pm.response.json().user.id);",
+                  "pm.test('Connecté', () => pm.expect(pm.environment.get('token')).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "La dernière connexion lancée est celle utilisée par le dossier 4."
+    },
+    {
+      "name": "4 · Agir (connecté)",
+      "item": [
+        {
+          "name": "Changer mon nom",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/profiles?id=eq.{{userId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"display_name\": \"Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Poser une question (Edge Function)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/functions/v1/ask",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"{{sessionId}}\",\n  \"body\": \"Question envoyée depuis Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Voter pour une question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/question_votes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_id\": \"{{questionId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Retirer mon vote",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/question_votes?question_id=eq.{{questionId}}&user_id=eq.{{userId}}"
+          }
+        }
+      ],
+      "description": "Attention : ces requêtes écrivent pour de vrai dans la session choisie (variable sessionCode)."
+    },
+    {
+      "name": "5 · La sécurité dit non",
+      "item": [
+        {
+          "name": "Effacer toutes les questions",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{visitorToken}}"
+              },
+              {
+                "key": "Prefer",
+                "value": "return=representation"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/questions?id=gt.0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rien n\\'est effacé (RLS)', () => pm.expect(pm.response.json()).to.have.length(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tricher sur les votes",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{visitorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/questions?id=eq.{{questionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"votes_count\": 999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Refusé (pas de GRANT sur votes_count)', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Poser une question sans la fonction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{visitorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/rest/v1/questions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{sessionId}}\",\n  \"body\": \"Je contourne la fonction\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Refusé : seule l\\'Edge Function peut écrire', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Chaque requête se connecte d'abord comme un nouveau visiteur anonyme, puis tente une attaque. La base dit non.",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Act as a random visitor, whatever account is signed in.",
+              "pm.sendRequest({",
+              "  url: pm.environment.get('baseUrl') + '/auth/v1/signup',",
+              "  method: 'POST',",
+              "  header: { apikey: pm.environment.get('key'), 'Content-Type': 'application/json' },",
+              "  body: { mode: 'raw', raw: '{}' },",
+              "}, (err, res) => pm.variables.set('visitorToken', res.json().access_token));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

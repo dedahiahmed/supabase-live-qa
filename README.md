@@ -3,12 +3,12 @@
 L’application construite en direct pendant le talk
 **« From Zero to Backend in 90 Minutes: Understanding Supabase »** (Supabase Builder, Nouakchott).
 
-Le public scanne un QR code, pose ses questions depuis son téléphone, vote, répond aux sondages.
-Le speaker modère, et l’écran du projecteur montre tout **en direct**.
+Le public ouvre un lien (dans le chat de Google Meet, par exemple), pose ses questions, vote, répond aux sondages.
+Le speaker modère, et l’écran partagé montre tout **en direct**.
 
-| Écran du projecteur | Téléphone |
+| Écran partagé | Téléphone |
 | --- | --- |
-| ![Écran du projecteur](docs/screen.png) | ![Téléphone](docs/phone.png) |
+| ![Écran partagé](docs/screen.png) | ![Téléphone](docs/phone.png) |
 
 Chaque fonctionnalité montre un module de Supabase :
 
@@ -45,7 +45,7 @@ Ensuite :
 | Quoi | Où |
 | --- | --- |
 | L’app (code de session : **SUPA26**) | <http://localhost:3000> |
-| Écran du projecteur | <http://localhost:3000/s/SUPA26/screen> |
+| Écran partagé | <http://localhost:3000/s/SUPA26/screen> |
 | Espace speaker (email : `speaker@example.com`) | <http://localhost:3000/speaker> |
 | Boîte mail locale (lien magique) | <http://127.0.0.1:54324> |
 | Supabase Studio | <http://127.0.0.1:54323> |
@@ -96,7 +96,11 @@ git worktree add ../qa-stage 01-setup
 cd ../qa-stage && npm install && cp ../supabase-live-qa/.env.local .
 ```
 
-Le dossier [`talk/`](talk/) contient les slides, les notes du speaker et le script de la démo.
+Le dossier [`talk/`](talk/) contient les slides, les notes du speaker et le script de la démo. Les slides sont aussi en ligne : <https://supabase-live-qa.vercel.app/slides>.
+
+## Postman
+
+Le dossier [`postman/`](postman/) contient une collection pour appeler **toutes les tables sans écrire d’API** : importez-la, créez une table `books` dans Studio ([`postman/books.sql`](postman/books.sql)), et son API répond déjà. Mode d’emploi : [`postman/README.md`](postman/README.md).
 
 ---
 
@@ -106,7 +110,7 @@ Le dossier [`talk/`](talk/) contient les slides, les notes du speaker et le scri
 app/
   page.tsx                 accueil : entrer le code
   s/[code]/page.tsx        la salle (téléphone)
-  s/[code]/screen/         l'écran du projecteur
+  s/[code]/screen/         l'écran partagé (lien + questions + sondage)
   speaker/page.tsx         connexion du speaker + ses sessions
   auth/callback/route.ts   retour du lien magique
 components/                questions, sondage, profil, formulaire…
@@ -161,7 +165,7 @@ npx supabase functions deploy ask
 
 ### Le jour J : les limites à connaître (plan gratuit)
 
-- **Realtime** : 200 connexions et 100 messages/seconde. Chaque changement est envoyé à chaque téléphone connecté. C’est pour ça que **seul l’écran du projecteur** écoute chaque vote de sondage : un vote = 1 message, pas 1 par téléphone. Au-delà d’environ 100 personnes, passez au plan Pro pour le mois de l’événement.
+- **Realtime** : 200 connexions et 100 messages/seconde. Chaque changement est envoyé à chaque téléphone connecté. C’est pour ça que **seul l’écran partagé** écoute chaque vote de sondage : un vote = 1 message, pas 1 par téléphone. Au-delà d’environ 100 personnes, passez au plan Pro pour le mois de l’événement.
 - **Edge Function hors-ligne** : la première exécution télécharge ses paquets (cache dans un volume Docker). Lancez-la une fois avec internet, et n’utilisez pas `supabase stop --no-backup` (il efface ce cache).
 
 ## Dépannage
