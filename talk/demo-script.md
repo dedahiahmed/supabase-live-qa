@@ -28,7 +28,7 @@ npx supabase link --project-ref tmwtzrvsafritjaxbevn   # pour l'étape 08
 **Navigateur (fenêtre projetée), dans cet ordre :**
 
 1. Slides (`talk/slides.html`, touche `p` pour la vue présentateur)
-2. **Prod** · écran : `https://<app>.vercel.app/s/<CODE>/screen`
+2. **Prod** · écran : `https://supabase-live-qa.vercel.app/s/<CODE>/screen`
 3. Local · téléphone : <http://localhost:3000/s/SUPA26> (DevTools → mode appareil iPhone)
 4. Local · écran : <http://localhost:3000/s/SUPA26/screen>
 5. Local · speaker (fenêtre normale, pas privée) : <http://localhost:3000/speaker>
@@ -296,7 +296,7 @@ git push origin HEAD:live --force
 
 Pendant le build : montrer les 2 variables d’environnement dans Vercel (« les deux sont publiques ; la sécurité est dans la base »).
 
-Quand c’est prêt : ouvrir `https://<url-de-preview>/s/<CODE>/screen` → le QR code à l’écran.
+Quand c’est prêt : Vercel → *Deployments* → la ligne de la branche `live` → *Visit*, puis ajouter `/s/<CODE>/screen` à l’adresse → le QR code à l’écran.
 🗣️ « À vous. Scannez : c’est l’application que vous avez vue naître il y a 45 minutes. »
 ✅ Les questions du public arrivent en direct.
 

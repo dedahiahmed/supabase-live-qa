@@ -153,7 +153,7 @@ npx supabase functions deploy ask
 
 - *Sign In / Providers* : activez **Allow anonymous sign-ins**.
 - *Rate Limits* : montez **anonymous sign-ins** à `1000` par heure. Tout le public d’une salle partage souvent la même adresse IP (le Wi-Fi), et la limite par défaut est 30 par heure et par IP.
-- *URL Configuration* : **Site URL** = `https://<votre-app>.vercel.app`, et ajoutez `https://<votre-app>.vercel.app/**` aux **Redirect URLs**.
+- *URL Configuration* : **Site URL** = `https://<votre-app>.vercel.app` (sans `/**` : ce champ refuse les jokers), puis ajoutez `https://<votre-app>.vercel.app/**` dans **Redirect URLs**.
 
 **3. Vercel.** *Add New → Project*, importez le dépôt GitHub, ajoutez les deux variables `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, puis *Deploy*. Ensuite, chaque `git push` redéploie.
 

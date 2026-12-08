@@ -61,7 +61,7 @@ Bonjour à tous, merci d'être là.
 Aujourd'hui on part d'un dossier vide et on finit avec une vraie application en ligne, avec une base de données, des comptes, de la sécurité, du temps réel et des fichiers.
 Avant de commencer : sortez vos téléphones.
 
-ACTION : passer à l'onglet du navigateur « écran du projecteur » (https://<app>/s/<CODE>/screen).
+ACTION : passer à l'onglet du navigateur « écran du projecteur » (https://supabase-live-qa.vercel.app/s/<CODE>/screen).
 -->
 
 ---
@@ -802,6 +802,7 @@ Si une question est hors sujet ou impolie : la supprimer en un tap (vous êtes l
 <div class="cols">
 <div>
 
+- L'app : **supabase-live-qa.vercel.app**
 - Le code du talk : **github.com/dedahiahmed/supabase-live-qa**
 - Docs : **supabase.com/docs**
 - Next.js + Supabase : *Server-Side Auth*
@@ -833,7 +834,7 @@ ACTION : lancer le sondage 4 : « Vous essayez Supabase cette semaine ? » → O
 
 # Merci ! 🙏
 
-### Le code : github.com/dedahiahmed/supabase-live-qa
+### L'app : supabase-live-qa.vercel.app · le code : github.com/dedahiahmed/supabase-live-qa
 
 <!--
 ⏱ 1:29 → 1:30
