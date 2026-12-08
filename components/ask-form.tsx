@@ -1,5 +1,6 @@
 "use client";
 
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -14,11 +15,16 @@ export function AskForm({ sessionId, onAsked }: Props) {
     setSending(true);
     setError(null);
 
-    const { error } = await createClient()
-      .from("questions")
-      .insert({ session_id: sessionId, body: body.trim() });
+    // The Edge Function checks the question, then saves it.
+    const { error } = await createClient().functions.invoke("ask", {
+      body: { sessionId, body: body.trim() },
+    });
 
     setSending(false);
+    if (error instanceof FunctionsHttpError) {
+      const { error: message } = await error.context.json();
+      return setError(message);
+    }
     if (error) return setError(error.message);
     setBody("");
     onAsked();

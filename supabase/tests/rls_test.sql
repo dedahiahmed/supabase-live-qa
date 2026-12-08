@@ -8,7 +8,11 @@ insert into auth.users (id, is_anonymous) values
   ('b0000000-0000-4000-8000-00000000000b', true);
 
 insert into public.questions (session_id, author_id, body)
-select id, 'b0000000-0000-4000-8000-00000000000b', 'Question de B' from public.sessions where code = 'SUPA26';
+select s.id, q.author_id, q.body
+from public.sessions s, (values
+  ('a0000000-0000-4000-8000-00000000000a'::uuid, 'Question de A'),
+  ('b0000000-0000-4000-8000-00000000000b'::uuid, 'Question de B')) as q (author_id, body)
+where s.code = 'SUPA26';
 
 -- Act as A, an anonymous user.
 set local role authenticated;
@@ -28,9 +32,9 @@ select throws_ok(
   $$ update public.questions set votes_count = 999 $$,
   '42501', null, 'A cannot change votes_count (no GRANT on that column)');
 
-select lives_ok(
-  $$ insert into public.questions (session_id, body) select id, 'Question de A' from public.sessions where code = 'SUPA26' $$,
-  'A can ask a question');
+select throws_ok(
+  $$ insert into public.questions (session_id, body) select id, 'En direct' from public.sessions where code = 'SUPA26' $$,
+  '42501', null, 'A cannot insert a question directly: only the ask Edge Function can');
 
 select isnt_empty(
   $$ delete from public.questions where body = 'Question de A' returning id $$,
