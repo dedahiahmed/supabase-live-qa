@@ -18,19 +18,29 @@ export default function SpeakerPage() {
   }, []);
 
   if (user === undefined) return <Loading />;
-  if (!user || user.is_anonymous) return <SignIn />;
+  if (!user || user.is_anonymous) return <SignIn onSignedIn={setUser} />;
   return <MySessions user={user} onSignOut={() => setUser(null)} />;
 }
 
-// Magic link: the speaker types an email and clicks the link they receive.
-function SignIn() {
+// Magic link by default. With a password (account created in the dashboard),
+// the speaker is signed in at once: no email needed on the day of the event.
+function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function sendLink() {
+  async function signIn() {
     setError(null);
-    const { error } = await createClient().auth.signInWithOtp({
+    const supabase = createClient();
+
+    if (password) {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return setError(error.message);
+      return onSignedIn(data.user);
+    }
+
+    const { error } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
     });
@@ -43,7 +53,7 @@ function SignIn() {
       <div className="space-y-2">
         <h1 className="text-3xl font-bold">Espace speaker</h1>
         <p className="text-zinc-600 dark:text-zinc-400">
-          Recevez un lien de connexion par email. Pas de mot de passe.
+          Recevez un lien de connexion par email, ou entrez votre mot de passe.
         </p>
       </div>
 
@@ -55,7 +65,7 @@ function SignIn() {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            sendLink();
+            signIn();
           }}
           className="space-y-3"
         >
@@ -72,7 +82,20 @@ function SignIn() {
             required
             className="input"
           />
-          <button className="btn w-full">Recevoir le lien magique</button>
+          <label htmlFor="password" className="block text-sm font-medium">
+            Mot de passe <span className="font-normal text-zinc-500">(facultatif)</span>
+          </label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            autoComplete="current-password"
+            className="input"
+          />
+          <button className="btn w-full">
+            {password ? "Se connecter" : "Recevoir le lien magique"}
+          </button>
           {error && (
             <p role="alert" className="text-sm text-red-600 dark:text-red-400">
               {error}
