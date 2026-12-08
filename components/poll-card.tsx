@@ -84,7 +84,7 @@ export function PollCard({ sessionId, userId, isSpeaker }: Props) {
 
       {showResults && (
         <p className="text-sm text-zinc-500">
-          {total} votes · résultats en direct sur l’écran
+          {total} vote{total > 1 && "s"} · résultats en direct sur l’écran
         </p>
       )}
 

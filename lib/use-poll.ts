@@ -30,5 +30,20 @@ export function useLatestPoll(sessionId: string) {
     fetchLatestPoll(sessionId).then(setPoll);
   }, [sessionId]);
 
+  // Realtime: a new or closed poll shows up on every phone at once.
+  // (Options are inserted right after their poll, so we listen to them too.)
+  useEffect(() => {
+    const supabase = createClient();
+    const channel = supabase
+      .channel(`polls:${sessionId}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "polls", filter: `session_id=eq.${sessionId}` }, reload)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "poll_options" }, reload)
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [sessionId, reload]);
+
   return { poll, reload };
 }

@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import type { Tables } from "@/lib/database.types";
 import { createClient } from "@/lib/supabase/client";
 
-export type Question = Tables<"questions"> & {
+type Row = Tables<"questions">;
+
+export type Question = Row & {
   author: { display_name: string | null } | null;
 };
 
@@ -29,6 +31,30 @@ export function useQuestions(sessionId: string) {
 
   const reload = useCallback(() => {
     fetchQuestions(sessionId).then(setQuestions);
+  }, [sessionId]);
+
+  // Realtime: apply each change the moment Postgres saves it.
+  useEffect(() => {
+    const supabase = createClient();
+    const filter = `session_id=eq.${sessionId}`;
+
+    const channel = supabase
+      .channel(`questions:${sessionId}`)
+      .on<Row>("postgres_changes", { event: "INSERT", schema: "public", table: "questions", filter },
+        async ({ new: row }) => {
+          // The event carries the row, not the author's name: fetch it with the JOIN.
+          const { data } = await supabase.from("questions").select(QUESTION_COLUMNS).eq("id", row.id).single();
+          if (data) setQuestions((list) => [...list.filter((q) => q.id !== data.id), data]);
+        })
+      .on<Row>("postgres_changes", { event: "UPDATE", schema: "public", table: "questions", filter },
+        ({ new: row }) => setQuestions((list) => list.map((q) => (q.id === row.id ? { ...q, ...row } : q))))
+      .on<Row>("postgres_changes", { event: "DELETE", schema: "public", table: "questions" },
+        ({ old }) => setQuestions((list) => list.filter((q) => q.id !== old.id)))
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [sessionId]);
 
   // Most voted first, answered questions at the end.
