@@ -1,6 +1,6 @@
 -- Run with: npx supabase test db
 begin;
-select plan(12);
+select plan(14);
 
 -- Two people from the audience (anonymous) and the seeded speaker.
 insert into auth.users (id, is_anonymous) values
@@ -51,6 +51,14 @@ select lives_ok(
 select throws_ok(
   $$ insert into public.question_votes (question_id) select id from public.questions where body = 'Question de B' $$,
   '23505', null, 'A cannot vote twice for the same question');
+
+select lives_ok(
+  $$ insert into storage.objects (bucket_id, name) values ('avatars', 'a0000000-0000-4000-8000-00000000000a/me.jpg') $$,
+  'A can upload into their own avatar folder');
+
+select throws_ok(
+  $$ insert into storage.objects (bucket_id, name) values ('avatars', 'b0000000-0000-4000-8000-00000000000b/fake.jpg') $$,
+  '42501', null, 'A cannot upload into the folder of B');
 
 -- Act as the speaker (owner of SUPA26).
 set local request.jwt.claims to '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated", "is_anonymous": false}';

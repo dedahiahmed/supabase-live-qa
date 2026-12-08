@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AskForm } from "@/components/ask-form";
+import { Avatar } from "@/components/avatar";
 import { alertError } from "@/lib/alert-error";
 import { createClient } from "@/lib/supabase/client";
 import { useQuestions, type Question } from "@/lib/use-questions";
@@ -85,6 +86,11 @@ export function Questions({ sessionId, userId, isSpeaker }: Props) {
                   {question.body}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-1 text-sm text-zinc-500">
+                  <Avatar
+                    name={question.author?.display_name ?? null}
+                    path={question.author?.avatar_path ?? null}
+                    className="size-5 text-[10px]"
+                  />
                   <span className="me-1">{question.author?.display_name ?? "Anonyme"}</span>
                   {answered && (
                     <span className="rounded-full bg-emerald-400/20 px-2 text-emerald-800 dark:text-emerald-300">

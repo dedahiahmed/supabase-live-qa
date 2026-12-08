@@ -7,12 +7,12 @@ import { createClient } from "@/lib/supabase/client";
 type Row = Tables<"questions">;
 
 export type Question = Row & {
-  author: { display_name: string | null } | null;
+  author: { display_name: string | null; avatar_path: string | null } | null;
 };
 
-// Each question with its author's name, in one request (a JOIN).
+// Each question with its author's name and picture, in one request (a JOIN).
 // "!author_id" picks the link to use: questions also reach profiles through votes.
-const QUESTION_COLUMNS = "*, author:profiles!author_id(display_name)";
+const QUESTION_COLUMNS = "*, author:profiles!author_id(display_name, avatar_path)";
 
 async function fetchQuestions(sessionId: string) {
   const { data } = await createClient()

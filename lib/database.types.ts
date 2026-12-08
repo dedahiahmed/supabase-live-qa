@@ -136,17 +136,20 @@ export type Database = {
       };
       profiles: {
         Row: {
+          avatar_path: string | null;
           created_at: string;
           display_name: string | null;
           id: string;
         };
         ComputedFields: never;
         Insert: {
+          avatar_path?: string | null;
           created_at?: string;
           display_name?: string | null;
           id: string;
         };
         Update: {
+          avatar_path?: string | null;
           created_at?: string;
           display_name?: string | null;
           id?: string;
