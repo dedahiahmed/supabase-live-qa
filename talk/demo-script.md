@@ -80,7 +80,7 @@ grant select, insert, update, delete on books to anon, authenticated;
 **5. Montrer le badge rouge « RLS disabled » sur `books`.**
 **Dire** : « Ce badge rouge veut dire : cette table n’a pas encore de règles. On verra comment la protéger pendant le live. »
 
-**Si ça casse** : 404 dans Postman → vérifier la variable `table` (= `books`) et l’environnement « Local ». `permission denied` → la ligne `grant` n’a pas été lancée.
+**Si ça casse** : 404 dans Postman → vérifier que l’environnement « Live Q&A · Local » est choisi (variable `qaTable` = `books`). `permission denied` → la ligne `grant` n’a pas été lancée.
 
 ---
 

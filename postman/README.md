@@ -7,8 +7,8 @@ Supabase crée l’API de chaque table tout seul. Cette collection le montre : a
 1. Postman → **Import** → glissez les trois fichiers de ce dossier :
    `live-qa.postman_collection.json`, `local.postman_environment.json`, `production.postman_environment.json`.
 2. En haut à droite, choisissez l’environnement **Live Q&A · Local** (ou **Production**).
-3. Pour la production, remplissez la variable `key` avec la *Publishable key*
-   (Dashboard Supabase → Project Settings → API Keys). Elle est publique : c’est la même que dans l’app.
+3. Pour la production, la variable `supabaseKey` contient déjà la *Publishable key*
+   (la même que dans l’app : elle est publique). Toujours choisir un environnement « Live Q&A » avant d’envoyer.
 
 ## Les dossiers
 

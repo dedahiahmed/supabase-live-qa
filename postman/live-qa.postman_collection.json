@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "9146a8de-419d-52a7-ad03-5fd3dd2250f4",
 		"name": "Live Q&A · Supabase",
-		"description": "Toutes les tables de l'app, appelées sans écrire une ligne d'API.\n\n1. Importez cette collection et un environnement (Local ou Production).\n2. Choisissez l'environnement en haut à droite.\n3. Lancez les requêtes dans l'ordre des dossiers.\n\nDossier 1 : créez une table dans Supabase Studio, mettez son nom dans la variable `table`, et son API existe déjà.",
+		"description": "Toutes les tables de l'app, appelées sans écrire une ligne d'API.\n\n1. Importez cette collection et un environnement (Local ou Production).\n2. Choisissez l'environnement en haut à droite.\n3. Lancez les requêtes dans l'ordre des dossiers.\n\nDossier 1 : créez une table dans Supabase Studio, mettez son nom dans la variable `qaTable`, et son API existe déjà.\n\nChoisissez toujours l'environnement « Live Q&A · Local » ou « Live Q&A · Production » avant d'envoyer une requête.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "0"
 	},
@@ -16,7 +16,7 @@
 			},
 			{
 				"key": "value",
-				"value": "{{key}}",
+				"value": "{{supabaseKey}}",
 				"type": "string"
 			},
 			{
@@ -37,14 +37,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/{{table}}?select=*",
+							"raw": "{{supabaseUrl}}/rest/v1/{{qaTable}}?select=*",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
 								"v1",
-								"{{table}}"
+								"{{qaTable}}"
 							],
 							"query": [
 								{
@@ -73,14 +73,14 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/{{table}}",
+							"raw": "{{supabaseUrl}}/rest/v1/{{qaTable}}",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
 								"v1",
-								"{{table}}"
+								"{{qaTable}}"
 							]
 						},
 						"body": {
@@ -101,14 +101,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/{{table}}?select=*&title=eq.Le Petit Prince",
+							"raw": "{{supabaseUrl}}/rest/v1/{{qaTable}}?select=*&title=eq.Le Petit Prince",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
 								"v1",
-								"{{table}}"
+								"{{qaTable}}"
 							],
 							"query": [
 								{
@@ -141,14 +141,14 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/{{table}}?title=eq.Le Petit Prince",
+							"raw": "{{supabaseUrl}}/rest/v1/{{qaTable}}?title=eq.Le Petit Prince",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
 								"v1",
-								"{{table}}"
+								"{{qaTable}}"
 							],
 							"query": [
 								{
@@ -181,14 +181,14 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/{{table}}?title=eq.Le Petit Prince",
+							"raw": "{{supabaseUrl}}/rest/v1/{{qaTable}}?title=eq.Le Petit Prince",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
 								"v1",
-								"{{table}}"
+								"{{qaTable}}"
 							],
 							"query": [
 								{
@@ -211,9 +211,9 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/sessions?select=code,title",
+							"raw": "{{supabaseUrl}}/rest/v1/sessions?select=code,title",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -236,9 +236,9 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/sessions?code=eq.{{sessionCode}}&select=id,title",
+							"raw": "{{supabaseUrl}}/rest/v1/sessions?code=eq.{{qaSessionCode}}&select=id,title",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -248,7 +248,7 @@
 							"query": [
 								{
 									"key": "code",
-									"value": "eq.{{sessionCode}}"
+									"value": "eq.{{qaSessionCode}}"
 								},
 								{
 									"key": "select",
@@ -264,7 +264,7 @@
 								"type": "text/javascript",
 								"exec": [
 									"pm.test('Session trouvée', () => pm.expect(pm.response.json()).to.have.length(1));",
-									"pm.environment.set('sessionId', pm.response.json()[0].id);"
+									"pm.collectionVariables.set('qaSessionId', pm.response.json()[0].id);"
 								],
 								"packages": {}
 							}
@@ -278,9 +278,9 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/questions?session_id=eq.{{sessionId}}&select=id,body,votes_count,status,author:profiles!author_id(display_name)&order=votes_count.desc",
+							"raw": "{{supabaseUrl}}/rest/v1/questions?session_id=eq.{{qaSessionId}}&select=id,body,votes_count,status,author:profiles!author_id(display_name)&order=votes_count.desc",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -290,7 +290,7 @@
 							"query": [
 								{
 									"key": "session_id",
-									"value": "eq.{{sessionId}}"
+									"value": "eq.{{qaSessionId}}"
 								},
 								{
 									"key": "select",
@@ -309,7 +309,7 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"if (pm.response.json().length) pm.environment.set('questionId', pm.response.json()[0].id);"
+									"if (pm.response.json().length) pm.collectionVariables.set('qaQuestionId', pm.response.json()[0].id);"
 								],
 								"packages": {}
 							}
@@ -323,9 +323,9 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/polls?session_id=eq.{{sessionId}}&select=question,is_open,options:poll_options(label,votes_count)&order=id.desc",
+							"raw": "{{supabaseUrl}}/rest/v1/polls?session_id=eq.{{qaSessionId}}&select=question,is_open,options:poll_options(label,votes_count)&order=id.desc",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -335,7 +335,7 @@
 							"query": [
 								{
 									"key": "session_id",
-									"value": "eq.{{sessionId}}"
+									"value": "eq.{{qaSessionId}}"
 								},
 								{
 									"key": "select",
@@ -367,9 +367,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/auth/v1/token?grant_type=password",
+							"raw": "{{supabaseUrl}}/auth/v1/token?grant_type=password",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"auth",
@@ -386,7 +386,7 @@
 						"description": "Pour le compte créé dans Authentication → Users.",
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"{{speakerEmail}}\",\n  \"password\": \"{{speakerPassword}}\"\n}",
+							"raw": "{\n  \"email\": \"{{qaSpeakerEmail}}\",\n  \"password\": \"{{qaSpeakerPassword}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -400,9 +400,9 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.environment.set('token', pm.response.json().access_token);",
-									"pm.environment.set('userId', pm.response.json().user.id);",
-									"pm.test('Connecté', () => pm.expect(pm.environment.get('token')).to.be.a('string'));"
+									"pm.collectionVariables.set('qaToken', pm.response.json().access_token);",
+									"pm.collectionVariables.set('qaUserId', pm.response.json().user.id);",
+									"pm.test('Connecté', () => pm.expect(pm.variables.get('qaToken')).to.be.a('string'));"
 								],
 								"packages": {}
 							}
@@ -422,9 +422,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/auth/v1/signup",
+							"raw": "{{supabaseUrl}}/auth/v1/signup",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"auth",
@@ -448,9 +448,9 @@
 							"script": {
 								"type": "text/javascript",
 								"exec": [
-									"pm.environment.set('token', pm.response.json().access_token);",
-									"pm.environment.set('userId', pm.response.json().user.id);",
-									"pm.test('Connecté', () => pm.expect(pm.environment.get('token')).to.be.a('string'));"
+									"pm.collectionVariables.set('qaToken', pm.response.json().access_token);",
+									"pm.collectionVariables.set('qaUserId', pm.response.json().user.id);",
+									"pm.test('Connecté', () => pm.expect(pm.variables.get('qaToken')).to.be.a('string'));"
 								],
 								"packages": {}
 							}
@@ -471,7 +471,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{token}}",
+								"value": "Bearer {{qaToken}}",
 								"type": "text"
 							},
 							{
@@ -486,9 +486,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/profiles?id=eq.{{userId}}",
+							"raw": "{{supabaseUrl}}/rest/v1/profiles?id=eq.{{qaUserId}}",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -498,7 +498,7 @@
 							"query": [
 								{
 									"key": "id",
-									"value": "eq.{{userId}}"
+									"value": "eq.{{qaUserId}}"
 								}
 							]
 						},
@@ -521,7 +521,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{token}}",
+								"value": "Bearer {{qaToken}}",
 								"type": "text"
 							},
 							{
@@ -531,9 +531,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/functions/v1/ask",
+							"raw": "{{supabaseUrl}}/functions/v1/ask",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"functions",
@@ -543,7 +543,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"sessionId\": \"{{sessionId}}\",\n  \"body\": \"Question envoyée depuis Postman\"\n}",
+							"raw": "{\n  \"sessionId\": \"{{qaSessionId}}\",\n  \"body\": \"Question envoyée depuis Postman\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -560,7 +560,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{token}}",
+								"value": "Bearer {{qaToken}}",
 								"type": "text"
 							},
 							{
@@ -575,9 +575,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/question_votes",
+							"raw": "{{supabaseUrl}}/rest/v1/question_votes",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -587,7 +587,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"question_id\": \"{{questionId}}\"\n}",
+							"raw": "{\n  \"question_id\": \"{{qaQuestionId}}\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -604,7 +604,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{token}}",
+								"value": "Bearer {{qaToken}}",
 								"type": "text"
 							},
 							{
@@ -614,9 +614,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/question_votes?question_id=eq.{{questionId}}&user_id=eq.{{userId}}",
+							"raw": "{{supabaseUrl}}/rest/v1/question_votes?question_id=eq.{{qaQuestionId}}&user_id=eq.{{qaUserId}}",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -626,11 +626,11 @@
 							"query": [
 								{
 									"key": "question_id",
-									"value": "eq.{{questionId}}"
+									"value": "eq.{{qaQuestionId}}"
 								},
 								{
 									"key": "user_id",
-									"value": "eq.{{userId}}"
+									"value": "eq.{{qaUserId}}"
 								}
 							]
 						}
@@ -638,7 +638,7 @@
 					"response": []
 				}
 			],
-			"description": "Attention : ces requêtes écrivent pour de vrai dans la session choisie (variable sessionCode)."
+			"description": "Attention : ces requêtes écrivent pour de vrai dans la session choisie (variable qaSessionCode)."
 		},
 		{
 			"name": "5 · La sécurité dit non",
@@ -650,7 +650,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{visitorToken}}",
+								"value": "Bearer {{qaVisitorToken}}",
 								"type": "text"
 							},
 							{
@@ -660,9 +660,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/questions?id=gt.0",
+							"raw": "{{supabaseUrl}}/rest/v1/questions?id=gt.0",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -698,7 +698,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{visitorToken}}",
+								"value": "Bearer {{qaVisitorToken}}",
 								"type": "text"
 							},
 							{
@@ -708,9 +708,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/questions?id=gt.0",
+							"raw": "{{supabaseUrl}}/rest/v1/questions?id=gt.0",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -755,7 +755,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{visitorToken}}",
+								"value": "Bearer {{qaVisitorToken}}",
 								"type": "text"
 							},
 							{
@@ -765,9 +765,9 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/v1/questions",
+							"raw": "{{supabaseUrl}}/rest/v1/questions",
 							"host": [
-								"{{baseUrl}}"
+								"{{supabaseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -777,7 +777,7 @@
 						},
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"session_id\": \"{{sessionId}}\",\n  \"body\": \"Je contourne la fonction\"\n}",
+							"raw": "{\n  \"session_id\": \"{{qaSessionId}}\",\n  \"body\": \"Je contourne la fonction\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -809,16 +809,43 @@
 						"exec": [
 							"// Act as a random visitor, whatever account is signed in.",
 							"pm.sendRequest({",
-							"  url: pm.environment.get('baseUrl') + '/auth/v1/signup',",
+							"  url: pm.variables.get('supabaseUrl') + '/auth/v1/signup',",
 							"  method: 'POST',",
-							"  header: { apikey: pm.environment.get('key'), 'Content-Type': 'application/json' },",
+							"  header: { apikey: pm.variables.get('supabaseKey'), 'Content-Type': 'application/json' },",
 							"  body: { mode: 'raw', raw: '{}' },",
-							"}, (err, res) => pm.variables.set('visitorToken', res.json().access_token));"
+							"}, (err, res) => pm.collectionVariables.set('qaVisitorToken', res.json().access_token));"
 						],
 						"packages": {}
 					}
 				}
 			]
+		}
+	],
+	"variable": [
+		{
+			"key": "qaToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "qaUserId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "qaSessionId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "qaQuestionId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "qaVisitorToken",
+			"value": "",
+			"type": "string"
 		}
 	]
 }
