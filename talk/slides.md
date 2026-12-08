@@ -75,14 +75,14 @@ Et vous allez l'utiliser pendant tout le talk.
 
 <div class="sub">Ouvrez le lien dans le chat de Google Meet :</div>
 
-<div class="link">supabase-live-qa.vercel.app/s/WCECUV</div>
+<div class="link">supabase-live-qa.vercel.app/qa</div>
 
 <div class="sub">Posez vos questions, votez pour les meilleures.<br>En français, en arabe ou en anglais.</div>
 
 <!--
 Temps : 0:01 → 0:03
 
-ACTION : coller dans le chat Meet : https://supabase-live-qa.vercel.app/s/WCECUV
+ACTION : coller dans le chat Meet : https://supabase-live-qa.vercel.app/qa (ouvre la session WCECUV, la plus récente)
 ACTION : partager l'onglet de l'écran de la session (/s/WCECUV/screen) pendant 1 minute.
 ACTION : depuis votre téléphone (speaker), lancer le sondage 1 : « Avez-vous déjà construit un backend ? » → Jamais / Un peu / Oui, souvent
 
@@ -353,14 +353,16 @@ Temps : 0:16 → 0:17
 
 ---
 
-## Supabase Studio : votre backend dans le navigateur
+<!-- _class: lead invert -->
 
-![w:1000 center](diagrams/studio.png)
+<div class="big">Supabase Studio : votre backend dans le navigateur.</div>
+
+<div class="sub">On en fait le tour en direct.</div>
 
 <!--
 Temps : 0:17 → 0:18
 
-Studio, c'est le tableau de bord : les tables comme un tableur, l'éditeur SQL, les utilisateurs, les fichiers, les logs.
+ACTION : passer à l'onglet Studio et faire le tour : Table Editor, SQL Editor, Authentication, Storage, Logs, API Docs.
 Celui-ci tourne sur mon laptop. Le même existe dans le cloud, sur supabase.com.
 -->
 

@@ -54,10 +54,9 @@ function Screen({ session }: { session: Session }) {
       <aside className="flex w-80 flex-col gap-6 2xl:w-[28rem]">
         <div className="space-y-2 rounded-3xl bg-white p-6 text-zinc-950 2xl:p-8">
           <p className="text-zinc-600 2xl:text-xl">Pour participer, ouvrez</p>
-          <p className="text-lg font-bold break-words 2xl:text-2xl">{host}</p>
-          <p className="pt-2 text-zinc-600 2xl:text-xl">et entrez le code</p>
-          <p className="font-mono text-5xl font-bold tracking-widest text-emerald-600 2xl:text-7xl">
-            {session.code}
+          <p className="font-bold">
+            <span className="block text-lg whitespace-nowrap 2xl:text-2xl">{host}</span>
+            <span className="block text-5xl text-emerald-600 2xl:text-7xl">/qa</span>
           </p>
         </div>
         <LivePoll sessionId={session.id} />

@@ -10,7 +10,7 @@
 | [`slides.pdf`](slides.pdf) | Le plan B, avec les notes |
 | [`demo-script.md`](demo-script.md) | Les démos, étape par étape : quoi taper, quoi dire, quoi faire si ça casse |
 | [`../postman/`](../postman/) | La collection Postman et `books.sql`, pour la démo Studio + Postman |
-| [`diagrams/`](diagrams/) | Les schémas et la capture de Studio |
+| [`diagrams/`](diagrams/) | Les schémas |
 
 Régénérer les exports après une modification des slides :
 
@@ -45,7 +45,7 @@ Théorie : 35 min (dont 5 min de démo Studio + Postman) · live : 45 min · que
 
 ## Faire participer en ligne
 
-1. **Un seul lien dans le chat** : <https://supabase-live-qa.vercel.app/s/WCECUV>. Ordinateur ou téléphone, chacun ouvre, pose ses questions et vote.
+1. **Un seul lien dans le chat** : <https://supabase-live-qa.vercel.app/qa> (il ouvre la session la plus récente, WCECUV). Ordinateur ou téléphone, chacun ouvre, pose ses questions et vote.
 2. **4 sondages**, lancés depuis votre téléphone de speaker (textes à coller ci-dessous).
 3. **Le chat Meet** pour les réactions rapides : « écrivez combien de ces 6 choses vous avez déjà codées ».
 4. **La démo Studio + Postman** : une table créée, et son API répond tout de suite. C’est le moment qui fait comprendre Supabase.
@@ -65,10 +65,10 @@ Théorie : 35 min (dont 5 min de démo Studio + Postman) · live : 45 min · que
 Au début :
 
 ```text
-Participez ici, posez vos questions et votez : https://supabase-live-qa.vercel.app/s/WCECUV
+Participez ici, posez vos questions et votez : https://supabase-live-qa.vercel.app/qa
 ```
 
-À l’étape 08 : le lien de la preview Vercel, suivi de `/s/WCECUV` (voir le script).
+À l’étape 08 : le lien de la preview Vercel, suivi de `/qa` (voir le script).
 
 À la fin :
 
@@ -114,7 +114,7 @@ Le code, les slides et la collection Postman : https://github.com/dedahiahmed/su
 
 ### Le jour même, 1 heure avant
 
-- [ ] Prod : connecté comme speaker sur votre téléphone, salle WCECUV ouverte.
+- [ ] Prod : connecté comme speaker sur votre téléphone, salle WCECUV ouverte. Ne créez pas d’autre session : `/qa` ouvre toujours la plus récente.
 - [ ] Tester la prod depuis un autre téléphone : poser une question, voter. Puis la supprimer.
 - [ ] Scène : dans `qa-stage`, `scripts/demo.sh 01`, puis T2 `npx supabase functions serve`, T3 `npm run dev`.
 - [ ] Vérifier que la table `books` n’existe pas encore dans Studio local (on la crée en direct).

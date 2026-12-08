@@ -255,7 +255,7 @@ git push origin HEAD:live --force
 
 **Résultat** : `db push` répond que la base distante est à jour (« je l’ai appliqué avant ; sur un projet neuf, cette commande crée tout »). Vercel construit la branche `live` (environ 1 minute).
 
-Quand c’est prêt : Vercel → Deployments → la ligne `live` → Visit. **Coller dans le chat** : `<adresse de la preview>/s/WCECUV`.
+Quand c’est prêt : Vercel → Deployments → la ligne `live` → Visit. **Coller dans le chat** : `<adresse de la preview>/qa`.
 **Dire** : « À vous : c’est l’application que vous avez vue naître. »
 **Résultat** : les questions arrivent en direct.
 
